@@ -73,7 +73,12 @@
   #main-navigation a::after { content: ''; position: absolute; height: 2px; inset: auto 0 4px; background: var(--rust); transform: scaleX(0); transform-origin: left; transition: transform .18s; }
   #main-navigation a:hover::after, #main-navigation a[aria-current]::after { transform: scaleX(1); }
   .menu-toggle { display: none; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .8fr); column-gap: 55px; padding-top: clamp(64px, 6.5vw, 98px); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .8fr); column-gap: 55px; padding-top: clamp(22px, 3vw, 42px); }
+  .hero-cover { grid-column: 1 / -1; margin-bottom: clamp(19px, 2.8vw, 40px); }
+  .hero-cover img { width: 100%; height: auto; border-radius: 3px; }
+  .hero-contact { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 6px; }
+  .hero-contact a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding-inline: 3px; color: var(--ink); font-size: 13px; font-weight: 650; }
+  .hero-contact a svg { flex: none; color: var(--rust); }
   .hero .intro { margin-bottom: 29px; letter-spacing: .23em; }
   .hero h1 { position: relative; z-index: 1; }
   .hero h1 em { display: inline-block; position: relative; }
@@ -279,7 +284,7 @@
     #main-navigation a { min-height: 44px; }
     #main-navigation.enhanced { display: none; }
     #main-navigation.enhanced.is-open { display: flex; }
-    .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); padding-top: 65px; gap: 25px; }
+    .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); gap: 25px; }
     .hero .intro { font-size: 8px; }
     .hero h1 { font-size: 7.3vw; }
     .hero-description { font-size: 13px; }
@@ -316,7 +321,7 @@
   @media (max-width: 600px) {
     :root { --gutter: 24px; }
     .header-inner { gap: 8px; }
-    .hero { display: block; padding-top: 48px; }
+    .hero { display: block; }
     .hero .intro { font-size: 8px; letter-spacing: .15em; margin-bottom: 26px; }
     .hero h1 { font-size: clamp(45px, 10.5vw, 66px); }
     .hero-description { font-size: 14px; margin-top: 29px; }
