@@ -6,8 +6,8 @@ import { profile, projects, references } from '../data/portfolio';
 import { localPath } from '../utils/paths';
 
 const linkedin = profile.links.find(link => link.label === 'LinkedIn');
-const cover = localPath('branding/capa-magi-1440.webp');
-const coverSmall = localPath('branding/capa-magi-720.webp');
+const cover = localPath('branding/capa-casper-1440.webp');
+const coverSmall = localPath('branding/capa-casper-720.webp');
 ---
 <BaseLayout home>
   <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
@@ -19,7 +19,7 @@ const coverSmall = localPath('branding/capa-magi-720.webp');
         width="1440"
         height="480"
         fetchpriority="high"
-        alt="Everton Gabriel. Ciência de Dados para Negócios, UFPB. Python, SQL e Streamlit. Ilustração de um supercomputador de três módulos."
+        alt="Everton Gabriel. Ciência de Dados para Negócios, UFPB. Python, SQL e Streamlit. Ilustração da unidade CASPER-3 e do diagrama do sistema MAGI."
       />
       <div class="hero-contact" role="group" aria-label="Links de contato">
         {profile.email && <a href={`mailto:${profile.email}`}>
