@@ -1,0 +1,207 @@
+type CareerLink = { label: string; href: string };
+
+type CareerSection = {
+  id: string;
+  title: string;
+  paragraphs: readonly string[];
+};
+
+export type CareerPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  variants: readonly { src: string; width: number }[];
+  alt: string;
+  caption: string;
+  credit: string;
+};
+
+export type CareerExperience = {
+  slug: string;
+  title: string;
+  role: string;
+  summary: string;
+  competencies: readonly string[];
+  sections: readonly CareerSection[];
+  sources: readonly CareerLink[];
+  photo: CareerPhoto;
+};
+
+const photoWidths = [360, 720, 1200] as const;
+
+function careerPhoto(id: string, height: number, alt: string, caption: string, credit: string): CareerPhoto {
+  const base = `media/carreira/${id}`;
+  return {
+    src: `${base}-1200.webp`,
+    width: 1200,
+    height,
+    variants: photoWidths.map(width => ({ src: `${base}-${width}.webp`, width })),
+    alt,
+    caption,
+    credit,
+  };
+}
+
+// Entradas sem conciliação individual ficam fora do conjunto usado pelo gráfico.
+export const ejaLaunchRecords: readonly { date: string; amountCents: number | null }[] = [];
+
+export const careerExperiences: readonly CareerExperience[] = [
+  {
+    slug: 'eja-consultoria',
+    title: 'EJA Consultoria',
+    role: 'Trainee em consultoria e empreendedorismo',
+    summary: 'Formação em gestão e um desafio de negócios para testar o que era possível fazer com capital inicial limitado.',
+    competencies: ['Planejamento estratégico', 'Comercial', 'Modelagem de processos', 'Marketing', 'Análise de registros'],
+    sections: [
+      {
+        id: 'formacao-trainee',
+        title: 'Formação trainee',
+        paragraphs: [
+          'Ingressei como trainee na EJA Consultoria, empresa júnior de Administração da UFPB que atua em gestão e projetos organizacionais. O processo teve dois meses de formação com pós-juniores em planejamento estratégico, comercial, modelagem de processos e marketing.',
+          'Usei essa formação para conectar decisões comerciais, acompanhamento de registros e organização de processos em uma experiência empreendedora.',
+        ],
+      },
+      {
+        id: 'desafio-dos-5-reais',
+        title: 'Desafio dos R$ 5',
+        paragraphs: [
+          'Meu grupo começou o desafio com R$ 5, o que correspondia a menos de R$ 1 por integrante. Em cerca de três semanas, registrei mais de R$ 1 mil em lançamentos associados à minha participação.',
+          'Esse total relatado se refere a valores registrados. Para apurar faturamento, lucro ou retorno sobre o investimento, é preciso identificar o que foi efetivamente vendido e recebido, o que foi compartilhado e quais custos cabem à minha participação.',
+          'A série diária e o acumulado ainda precisam de conciliação dos lançamentos individuais e compartilhados. É essa revisão que vai permitir distinguir um dia sem registro de um dia com valor zero.',
+        ],
+      },
+      {
+        id: 'reconhecimento-aurora',
+        title: 'Reconhecimento no trainee e Prêmio PB',
+        paragraphs: [
+          'Fiquei entre os três melhores desempenhos do trainee e recebi um ingresso para o Aurora, promovido pela PB Júnior.',
+          'No Prêmio PB 2026, a EJA Consultoria recebeu o reconhecimento coletivo Postura de Bando.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Empresas juniores da UFPB', href: 'https://www.proex.ufpb.br/empresas-juniores/' },
+      { label: 'Reconhecimento coletivo da EJA no Prêmio PB 2026', href: 'https://www.ufpb.br/noticias/empresas-juniores-da-ufpb-recebem-reconhecimento-no-premio-pb-2026/' },
+    ],
+    photo: careerPhoto(
+      'eja-premiacao', 800,
+      'Integrantes da EJA Consultoria reunidos no palco do Prêmio PB.',
+      'A EJA Consultoria no Prêmio PB 2026, onde recebeu o reconhecimento coletivo Postura de Bando.',
+      'Foto de Luiz Monteiro. Identificação do evento por Everton Gabriel.',
+    ),
+  },
+  {
+    slug: 'dce-ufpb',
+    title: 'DCE da UFPB',
+    role: 'Coordenador Geral de Finanças e Patrimônio',
+    summary: 'Gestão financeira, organização do fluxo de carteiras estudantis e desenvolvimento do Portal da Transparência.',
+    competencies: ['Gestão financeira', 'Modelagem de processos', 'Governança', 'Planejamento', 'Transparência'],
+    sections: [
+      {
+        id: 'representacao-estudantil',
+        title: 'Representação e finanças',
+        paragraphs: [
+          'Assumi a Coordenação Geral de Finanças e Patrimônio do Diretório Central dos Estudantes da UFPB. A entidade representa estudantes dos quatro campi. Em dezembro de 2026, a Reitoria informou que a universidade tinha 25.582 estudantes matriculados na graduação.',
+          'Esses indicadores descrevem a universidade e a abrangência institucional do DCE. Minha participação está concentrada na coordenação financeira e patrimonial.',
+        ],
+      },
+      {
+        id: 'carteiras-estudantis',
+        title: 'Fluxo de carteiras estudantis',
+        paragraphs: [
+          'Organizei o fluxo de trabalho para a produção de carteiras estudantis com o objetivo de ampliar a arrecadação da entidade. Essa experiência reuniu planejamento financeiro e modelagem de processos em uma rotina de atendimento aos estudantes.',
+        ],
+      },
+      {
+        id: 'portal-da-transparencia',
+        title: 'Portal da Transparência',
+        paragraphs: [
+          'Desenvolvo um Portal da Transparência com o objetivo de facilitar a consulta às informações financeiras e à prestação de contas do DCE.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Posse e representação nos campi · DCE/UFPB', href: 'https://www.dceufpb.org/not%C3%ADcias/toma-posse-a-nova-gest%C3%A3o-dce-o-amanh%C3%A3-%C3%A9-coletivo-na-ufpb' },
+      { label: 'Matrículas na graduação · UFPB, dezembro de 2026', href: 'https://www.ufpb.br/gestao/ufpb-realiza-reuniao-de-avaliacao-anual-e-planejamento-institucional-para-2027/' },
+    ],
+    photo: careerPhoto(
+      'dce-posse', 675,
+      'Registro de grupo no evento de posse da gestão do DCE da UFPB.',
+      'Posse de Everton na coordenação de finanças do DCE/UFPB.',
+      'Acervo fornecido e identificado por Everton Gabriel.',
+    ),
+  },
+  {
+    slug: 'sondagem-pb',
+    title: 'Sondagem PB',
+    role: 'Bolsista de extensão',
+    summary: 'Pesquisa aplicada aos diagnósticos socioeconômicos dos municípios da Região Metropolitana de João Pessoa.',
+    competencies: ['Análise socioeconômica', 'Pesquisa aplicada', 'Leitura de indicadores', 'Comunicação de evidências'],
+    sections: [
+      {
+        id: 'pesquisa-e-territorio',
+        title: 'Pesquisa e território',
+        paragraphs: [
+          'Atuo como bolsista no Sondagem PB, projeto de extensão vinculado a Ciências Econômicas da UFPB. O projeto produz diagnósticos socioeconômicos para compreender os municípios paraibanos, com atenção à Região Metropolitana de João Pessoa.',
+          'Essa experiência aproxima minha formação em Ciência de Dados da leitura de indicadores e dos desafios de transformar evidências sobre o território em informação para decisões públicas.',
+        ],
+      },
+      {
+        id: 'encontros-e-ods',
+        title: 'Encontros e desenvolvimento municipal',
+        paragraphs: [
+          'Participei de atividades com ex-integrantes do Sondagem PB e do encontro da Trilha dos Objetivos de Desenvolvimento Sustentável promovido pela Associação Brasileira de Municípios. O projeto apoiou a etapa realizada na UFPB.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'UFPB · Trilha dos ODS e participação institucional do Sondagem PB', href: 'https://www.proex.ufpb.br/eventos/ufpb-recebe-trilha-dos-ods-para-discutir-o-desenvolvimento-sustentavel-dos-municipios/' },
+    ],
+    photo: careerPhoto(
+      'sondagem-encontro', 1600,
+      'Grupo do Sondagem PB reunido diante de uma parede laranja.',
+      'Encontro do projeto de extensão Sondagem PB.',
+      'Acervo fornecido e identificado por Everton Gabriel.',
+    ),
+  },
+  {
+    slug: 'centro-academico',
+    title: 'Centro Acadêmico de Ciência de Dados para Negócios',
+    role: 'Cofundação, representação estudantil e organização de eventos',
+    summary: 'Articulação de pessoas e instituições para acolher ingressantes e aproximar estudantes de pesquisa, ensino e mercado.',
+    competencies: ['Gestão de projetos', 'Liderança', 'Comunicação institucional', 'Articulação de parceiros', 'Organização de eventos'],
+    sections: [
+      {
+        id: 'fundacao-e-representacao',
+        title: 'Fundação e representação',
+        paragraphs: [
+          'Cofundei o Centro Acadêmico de Ciência de Dados para Negócios e organizei a assembleia de fundação. Atuo nas diretorias de Relações Institucionais e de Cultura, Esporte e Eventos.',
+        ],
+      },
+      {
+        id: 'recepcao-dos-ingressantes',
+        title: 'Recepção dos ingressantes de 2026.2',
+        paragraphs: [
+          'Organizei a recepção pelo Centro Acadêmico, articulando os laboratórios LEMA e LAGID e uma aluna embaixadora da Google. A programação também contou com a atlética, monitores, um intercambista e a coordenação do curso.',
+          'Também participei como voluntário das recepções unificadas e estive na reunião em que estudantes levaram à Reitoria o pedido de refeições gratuitas para a recepção.',
+        ],
+      },
+      {
+        id: 'mercado-e-vestibular',
+        title: 'Diálogo com o mercado e orientação aos vestibulandos',
+        paragraphs: [
+          'Organizei uma palestra com uma gestora de Gente e Gestão da Ambev e desenvolvi uma coletânea informativa sobre o curso para vestibulandos.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Perfil do Centro Acadêmico', href: 'https://www.instagram.com/cacdn.ufpb/' },
+    ],
+    photo: careerPhoto(
+      'cacdn-recepcao', 1600,
+      'Grupo da recepção reunido ao lado da placa do Centro de Ciências Sociais Aplicadas da UFPB.',
+      'Recepção dos ingressantes de Ciência de Dados para Negócios pelo Centro Acadêmico.',
+      'Acervo fornecido e identificado por Everton Gabriel.',
+    ),
+  },
+];
