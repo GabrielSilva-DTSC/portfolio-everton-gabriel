@@ -49,6 +49,24 @@ for (const route of routes) {
   });
 }
 
+test('página de erro sem URL canônica ou Open Graph', async ({ page }) => {
+  await page.goto(`${base}404.html`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Vamos encontrar/);
+  await expect(page.locator('link[rel="canonical"], meta[property="og:url"]')).toHaveCount(0);
+
+  const response = await page.goto(`${base}rota-inexistente-para-teste/`);
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Vamos encontrar/);
+  await expect(page.locator('link[rel="canonical"], meta[property="og:url"]')).toHaveCount(0);
+
+  if (process.env.SITE_URL) {
+    await page.goto(`${base}projetos/`);
+    const canonical = new URL(`${base}projetos/`, process.env.SITE_URL).href;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+  }
+});
+
 test('menu móvel, destinos diretos, teclado e Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
