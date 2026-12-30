@@ -3,24 +3,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaFigure from '../../components/MediaFigure.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
 import ResearchFrames from '../../components/home/ResearchFrames.astro';
-import { projects } from '../../data/portfolio';
+import { projectCatalog } from '../../data/technical-projects';
 import { localPath } from '../../utils/paths';
 export function getStaticPaths() {
-  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+  return projectCatalog.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
-const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % projects.length];
+const next = projectCatalog[(projectCatalog.findIndex(p => p.slug === project.slug) + 1) % projectCatalog.length];
 const links = project.links ?? [];
 const isResearch = project.slug === 'iniciacao-cientifica';
+const title = isResearch ? 'Netflix e o diálogo com clientes nas redes sociais' : project.title;
 ---
-<BaseLayout title={`${project.title} — Everton Gabriel`} description={project.summary}>
+<BaseLayout title={`${title} — Everton Gabriel`} description={project.summary} theme={isResearch ? 'research' : undefined}>
   <article class={`case-study theme-${project.theme}`}>
     <header class="case-hero wrap">
-      <a class="text-link case-back" href={`${localPath()}#projetos`}><span aria-hidden="true">←</span> Voltar aos projetos</a>
+      <a class="text-link case-back" href={localPath('projetos/')}><span aria-hidden="true">←</span> Voltar aos projetos</a>
       <div class:list={['case-intro', { 'research-grid': isResearch }]}>
         <div>
           <p class="eyebrow">{project.category}</p>
-          <h1>{project.title}</h1>
+          <h1>{title}</h1>
           <p class="case-subtitle">{project.subtitle}</p>
           <p class="case-summary">{project.summary}</p>
           {links.length > 0 && <div class="case-links">{links.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}</div>}
@@ -31,7 +32,8 @@ const isResearch = project.slug === 'iniciacao-cientifica';
         <div><dt>Minha participação</dt><dd>{project.role}</dd></div>
         <div><dt>Contexto</dt><dd>{project.context}</dd></div>
         {project.period && <div><dt>Período</dt><dd><time datetime={project.period}>{project.period}</time></dd></div>}
-        {project.presentation && <div><dt>Entrega</dt><dd>{project.presentation}</dd></div>}
+        {project.presentation && <div><dt>Estágio</dt><dd>{project.presentation}</dd></div>}
+        {project.highlight && <div><dt>Tecnologias</dt><dd>{project.highlight.tools}</dd></div>}
       </dl>
       {!!project.gallery?.length && <div class="case-gallery">
         <MediaFigure id={project.gallery[0]} sizes="(max-width: 1050px) 89vw, 1000px" />

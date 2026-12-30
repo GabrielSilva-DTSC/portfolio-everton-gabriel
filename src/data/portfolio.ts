@@ -15,15 +15,6 @@ export const profile = {
   email: 'everton.gabriel@academico.ufpb.br',
 };
 
-export const navigation = [
-  { id: 'inicio', label: 'Início' },
-  { id: 'trajetoria', label: 'Trajetória' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'comunidade', label: 'Comunidade' },
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'contato', label: 'Contato' },
-];
-
 // Endereços enviados por Everton; parâmetros de compartilhamento removidos.
 export const references = {
   gremio: 'https://www.instagram.com/gremio_serra_do_mar/',
@@ -44,6 +35,7 @@ export type Project = {
   context: string;
   period?: string;
   presentation?: string;
+  highlight?: { problem: string; tools: string; scope?: string };
   evidenceNote?: string;
   gallery?: MediaId[];
   summary: string;
@@ -55,7 +47,13 @@ export const projects: Project[] = [
   {
     slug: 'ciape', number: '01', title: 'CIAPE',
     subtitle: 'Informação para permanecer.', category: 'Dados · Permanência estudantil', theme: 'data',
-    role: 'Desenvolvimento do MVP', context: 'Análise de Dados · Ciência de Dados para Negócios · UFPB',
+    presentation: 'MVP acadêmico',
+    highlight: {
+      problem: 'Organizar informações dispersas sobre os auxílios da UFPB em uma consulta por campus e modalidade.',
+      tools: 'Python, pandas, Jupyter e Streamlit',
+      scope: 'Editais de quatro campi da UFPB',
+    },
+    role: 'Preparei a base de consulta a partir dos editais e desenvolvi o aplicativo.', context: 'Análise de Dados · Ciência de Dados para Negócios · UFPB',
     gallery: ['ciape-consulta', 'ciape-inicio'],
     evidenceNote: 'As capturas mostram uma versão anterior do MVP. O repositório público reúne o código, a documentação e a descrição das fontes. Os editais oficiais da UFPB são a referência para requisitos e prazos.',
     summary: 'Um MVP de consulta de informações sobre assistência e permanência estudantil. Tecnologia a partir de uma questão próxima: o acesso à universidade também precisa de caminhos para continuar nela.',

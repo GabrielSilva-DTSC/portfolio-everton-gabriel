@@ -1,66 +1,93 @@
 ---
-import { navigation, profile } from '../data/portfolio';
+import { careerExperiences } from '../data/career';
+import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
-interface Props { home?: boolean }
-const { home = false } = Astro.props;
-const order = ['inicio', 'projetos', 'trajetoria', 'comunidade', 'sobre', 'contato'];
-const links = order.flatMap(id => navigation.filter(item => item.id === id));
+
+const currentPath = Astro.url.pathname;
+const navigation = [
+  { path: '', label: 'Início' },
+  { path: 'projetos/', label: 'Projetos' },
+  { path: 'trajetoria/ensino-medio-tecnico/', label: 'Ensino médio técnico' },
+  { path: 'trajetoria/ensino-superior/', label: 'Ensino superior' },
+  { path: 'experiencias/', label: 'Experiências' },
+  { path: 'sobre/', label: 'Sobre' },
+  { path: '#contato', label: 'Contato' },
+];
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href={home ? '#inicio' : localPath()} aria-label={`${profile.name} — início`}>{profile.name}<span aria-hidden="true">.</span></a>
+    <a class="wordmark" href={localPath()} aria-label={`${profile.name} — início`}>{profile.name}<span aria-hidden="true">.</span></a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" hidden>
       <span>Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
     <nav id="main-navigation" aria-label="Navegação principal">
-      {links.map(({ id, label }) => <a href={home ? `#${id}` : `${localPath()}#${id}`} data-section={id}>{label}</a>)}
+      <div class="nav-links">
+        {navigation.map(({ path, label }) => {
+          const href = localPath(path);
+          const selected = currentPath === href;
+          const category = (path === 'projetos/' || path === 'experiencias/') && currentPath.startsWith(href);
+          return path === 'experiencias/' ? (
+            <details class="experience-menu">
+              <summary class:list={{ 'is-current': category }}>{label}</summary>
+              <div class="experience-menu-links">
+                <a href={href} aria-current={selected ? 'page' : undefined}>Todas as experiências</a>
+                {careerExperiences.map(item => {
+                  const itemHref = localPath(`experiencias/${item.slug}/`);
+                  const text = item.slug === 'centro-academico' ? 'Centro Acadêmico' : item.title;
+                  return <a href={itemHref} aria-current={currentPath === itemHref ? 'page' : undefined}>{text}</a>;
+                })}
+              </div>
+            </details>
+          ) : <a href={href} aria-current={selected ? 'page' : category ? 'location' : undefined}>{label}</a>;
+        })}
+      </div>
     </nav>
   </div>
 </header>
+
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const nav = document.querySelector<HTMLElement>('#main-navigation');
-  if (button && nav) {
-    button.hidden = false;
-    const mobile = matchMedia('(max-width: 820px)');
-    function closeMenu() {
-      button?.setAttribute('aria-expanded', 'false');
-      nav?.classList.remove('is-open');
-    }
-    nav.classList.add('enhanced');
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true';
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const button = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('#main-navigation');
+  if (header && button && nav) {
+    const mobile = matchMedia('(max-width: 1000px)');
+    const experiences = nav.querySelector<HTMLDetailsElement>('.experience-menu');
+    let open = false;
+    const setMenu = (next: boolean) => {
+      open = next;
       button.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      nav.inert = mobile.matches && !open;
+      if (!open && experiences) experiences.open = false;
+    };
+
+    nav.classList.add('enhanced');
+    setMenu(false);
+    button.hidden = false;
+    button.addEventListener('click', () => setMenu(!open));
+    nav.addEventListener('click', event => {
+      if (mobile.matches && event.target instanceof Element && event.target.closest('a')) setMenu(false);
     });
-    nav.addEventListener('click', (event) => {
-      if ((event.target as HTMLElement).closest('a')) closeMenu();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        closeMenu();
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (experiences?.open) {
+        experiences.open = false;
+        experiences.querySelector('summary')?.focus();
+      } else if (open) {
+        setMenu(false);
         button.focus();
       }
     });
-    document.addEventListener('click', (event) => {
-      if (!(event.target as HTMLElement).closest('.site-header')) closeMenu();
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Node)) return;
+      if (experiences?.open && !experiences.contains(event.target)) experiences.open = false;
+      if (open && !header.contains(event.target)) setMenu(false);
     });
-    document.addEventListener('focusin', (event) => {
-      if (!(event.target as HTMLElement).closest('.site-header')) closeMenu();
+    document.addEventListener('focusin', event => {
+      if (!(event.target instanceof Node)) return;
+      if (experiences?.open && !experiences.contains(event.target)) experiences.open = false;
+      if (open && !header.contains(event.target)) setMenu(false);
     });
-    mobile.addEventListener('change', closeMenu);
-  }
-  const sections = document.querySelectorAll<HTMLElement>('main > section[id]');
-  if ('IntersectionObserver' in window && sections.length) {
-    const links = document.querySelectorAll<HTMLAnchorElement>('#main-navigation [data-section]');
-    const active = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        links.forEach((link) => {
-          if (link.dataset.section === entry.target.id) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      }
-    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-    sections.forEach(section => active.observe(section));
+    mobile.addEventListener('change', () => setMenu(false));
   }
 </script>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExperienceList from '../../components/ExperienceList.astro';
+import { technicalExperiences, receptionExperience } from '../../data/experiences';
+import { careerExperiences } from '../../data/career';
+import { localPath } from '../../utils/paths';
+---
+<BaseLayout title="Experiências — Everton Gabriel" description="Experiências de Everton Gabriel na formação técnica e no ensino superior.">
+  <div class="wrap overview-page">
+    <h1>Experiências</h1>
+    <p>Atuação na escola, na universidade e na comunidade.</p>
+    <section class="catalog-section" aria-labelledby="catalog-superior">
+      <h2 id="catalog-superior">Ensino superior</h2>
+      <a class="text-link" href={localPath('trajetoria/ensino-superior/')}>Ver trajetória na UFPB <span aria-hidden="true">→</span></a>
+      <ExperienceList items={[...careerExperiences, receptionExperience]} />
+    </section>
+    <section class="catalog-section" aria-labelledby="catalog-tecnico">
+      <h2 id="catalog-tecnico">Ensino médio técnico</h2>
+      <a class="text-link" href={localPath('trajetoria/ensino-medio-tecnico/')}>Ver trajetória na ETEC <span aria-hidden="true">→</span></a>
+      <ExperienceList items={technicalExperiences} />
+    </section>
+  </div>
+</BaseLayout>

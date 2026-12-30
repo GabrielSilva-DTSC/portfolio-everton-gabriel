@@ -1,0 +1,14 @@
+---
+import type { Experience } from '../data/experiences';
+import { localPath } from '../utils/paths';
+interface Props { items: readonly Pick<Experience, 'slug' | 'title' | 'summary'>[] }
+const { items } = Astro.props;
+---
+<div class="trajectory-grid">
+  {items.map(item => (
+    <article>
+      <h3><a href={localPath(`experiencias/${item.slug}/`)}>{item.title} <span aria-hidden="true">→</span></a></h3>
+      <p>{item.summary}</p>
+    </article>
+  ))}
+</div>

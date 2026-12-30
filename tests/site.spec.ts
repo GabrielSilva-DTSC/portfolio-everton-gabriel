@@ -5,7 +5,16 @@ import process from 'node:process';
 const base = process.env.BASE_PATH || '/';
 const routes = [
   '',
+  'projetos/',
   'projetos/ciape/',
+  'projetos/olist/',
+  'projetos/mdne/',
+  'experiencias/',
+  'experiencias/eja-consultoria/',
+  'experiencias/dce-ufpb/',
+  'experiencias/sondagem-pb/',
+  'experiencias/centro-academico/',
+  'sobre/',
   'projetos/bi-para-ong/',
   'projetos/iniciacao-cientifica/',
   'trajetoria/ensino-medio-tecnico/',
@@ -40,7 +49,7 @@ for (const route of routes) {
   });
 }
 
-test('menu móvel, teclado, âncora ativa e Escape', async ({ page }) => {
+test('menu móvel, destinos diretos, teclado e Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base);
@@ -57,10 +66,15 @@ test('menu móvel, teclado, âncora ativa e Escape', async ({ page }) => {
   await expect(button).toBeFocused();
   await button.click();
   await nav.getByRole('link', { name: 'Projetos', exact: true }).click();
-  await expect(page).toHaveURL(/#projetos$/);
+  await expect(page).toHaveURL(`${base}projetos/`);
   await expect(nav).toBeHidden();
-  await expect(page.locator('[data-section="projetos"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projetos');
   await button.click();
+  await expect(nav.getByRole('link', { name: 'Projetos', exact: true })).toHaveAttribute('aria-current', 'page');
+  const experiences = nav.locator('summary', { hasText: 'Experiências' });
+  await experiences.focus();
+  await page.keyboard.press('Enter');
+  await expect(nav.getByRole('link', { name: 'EJA Consultoria' })).toBeVisible();
   const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(accessibility.violations).toEqual([]);
 });

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturedProjects from '../../components/home/FeaturedProjects.astro';
+import { projectCatalog } from '../../data/technical-projects';
+import { localPath } from '../../utils/paths';
+---
+<BaseLayout title="Projetos — Everton Gabriel" description="Portfólio de projetos de dados, Administração e iniciação científica de Everton Gabriel.">
+  <header class="wrap overview-page"><h1>Projetos</h1><p>Estudos de caso da formação técnica e da graduação.</p></header>
+  <FeaturedProjects />
+  <section class="wrap chapter" aria-labelledby="technical-projects">
+    <div class="home-section-heading"><h2 id="technical-projects">Formação técnica e pesquisa</h2></div>
+    <div class="trajectory-grid">
+      {projectCatalog.filter(project => !project.highlight).map(project => (
+        <article class:list={{ 'theme-research': project.theme === 'research' }}>
+          <h3><a href={localPath(`projetos/${project.slug}/`)}>{project.theme === 'research' ? 'Netflix e o diálogo com clientes nas redes sociais' : project.title} <span aria-hidden="true">→</span></a></h3>
+          <p>{project.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

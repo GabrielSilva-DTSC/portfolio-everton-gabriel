@@ -9,6 +9,10 @@ export const technicalProjects: Project[] = [
     subtitle: 'Consulta e operação sobre um banco de vendas.',
     category: 'Dados · Banco de dados relacional', theme: 'data',
     role: 'Implementação da aplicação Streamlit',
+    highlight: {
+      problem: 'Explorar pedidos e seus vínculos em uma base de comércio eletrônico.',
+      tools: 'PostgreSQL, SQL, Python e Streamlit',
+    },
     context: 'Projeto acadêmico de banco de dados',
     presentation: 'Aplicação local com PostgreSQL',
     summary: 'Uma aplicação para consultar pedidos, itens e relacionamentos do comércio eletrônico e executar operações de cadastro com validação.',
@@ -42,6 +46,11 @@ export const technicalProjects: Project[] = [
     subtitle: 'Análise exploratória de comentários e transcrições sobre IDEs.',
     category: 'Dados · Processamento de linguagem natural', theme: 'data',
     role: 'Mapas de agrupamentos de comentários e segmentos transcritos',
+    highlight: {
+      problem: 'Identificar opiniões e dificuldades em comentários e vídeos sobre ferramentas de desenvolvimento.',
+      tools: 'Python, Streamlit, Sentence Transformers e Whisper',
+      scope: '1.958 comentários na validação dos agrupamentos',
+    },
     context: 'Demonstração acadêmica em equipe',
     presentation: 'Painel Streamlit com três etapas',
     summary: 'O projeto explora menções a IDEs, sentimentos e padrões de conteúdo em comentários e trechos transcritos de vídeos. Minha contribuição foi tornar os agrupamentos exploráveis por meio de mapas.',
@@ -72,4 +81,8 @@ export const technicalProjects: Project[] = [
   },
 ];
 
-export const projectCatalog = [...projects, ...technicalProjects];
+export const projectCatalog = [
+  ...projects.filter(project => project.highlight),
+  ...technicalProjects,
+  ...projects.filter(project => !project.highlight),
+];

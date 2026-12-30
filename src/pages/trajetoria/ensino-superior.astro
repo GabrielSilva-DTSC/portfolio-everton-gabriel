@@ -1,4 +1,7 @@
 ---
+import ExperienceList from '../../components/ExperienceList.astro';
+import { receptionExperience } from '../../data/experiences';
+import { careerExperiences } from '../../data/career';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localPath } from '../../utils/paths';
 ---
@@ -16,13 +19,12 @@ import { localPath } from '../../utils/paths';
         <h2>Dados para decisões</h2>
         <p>No CIAPE, organizei informações de editais da UFPB e desenvolvi um MVP para consultar auxílios de permanência estudantil. Também implementei a interface Streamlit do projeto Olist e contribuí com os mapas de agrupamentos do MDNE, feito em equipe.</p>
         <p><a class="text-link" href={localPath('projetos/ciape/')}>Conhecer o CIAPE</a></p>
-        <p><a class="text-link" href={`${localPath()}#projetos`}>Ver projetos e registros das contribuições</a></p>
-      </section>
-      <section class="case-section">
-        <h2>Representação estudantil</h2>
-        <p>Cofundei o Centro Acadêmico de Ciência de Dados para Negócios, organizei sua assembleia de fundação e participei das ações de recepção aos estudantes.</p>
-        <p><a class="text-link" href={`${localPath()}#comunidade`}>Ver a atuação na comunidade</a></p>
+        <p><a class="text-link" href={localPath('projetos/')}>Ver projetos e registros das contribuições</a></p>
       </section>
     </div>
+    <section class="wrap stage-experiences" aria-labelledby="ufpb-experiences">
+      <h2 id="ufpb-experiences">Experiências na UFPB</h2>
+      <ExperienceList items={[...careerExperiences, receptionExperience]} />
+    </section>
   </article>
 </BaseLayout>

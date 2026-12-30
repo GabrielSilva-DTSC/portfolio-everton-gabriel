@@ -65,8 +65,8 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'desafio-dos-5-reais',
         title: 'Desafio dos R$ 5',
         paragraphs: [
-          'Meu grupo começou o desafio com R$ 5, o que correspondia a menos de R$ 1 por integrante. Em cerca de três semanas, registrei mais de R$ 1 mil em lançamentos associados à minha participação.',
-          'Esse total relatado se refere a valores registrados. Para apurar faturamento, lucro ou retorno sobre o investimento, é preciso identificar o que foi efetivamente vendido e recebido, o que foi compartilhado e quais custos cabem à minha participação.',
+          'Meu grupo começou o desafio com capital inicial limitado. Acompanhei os lançamentos associados à minha participação.',
+          'Para apurar faturamento, lucro ou retorno sobre o investimento, é preciso identificar o que foi efetivamente vendido e recebido, o que foi compartilhado e quais custos cabem à minha participação.',
           'A série diária e o acumulado ainda precisam de conciliação dos lançamentos individuais e compartilhados. É essa revisão que vai permitir distinguir um dia sem registro de um dia com valor zero.',
         ],
       },
@@ -93,7 +93,7 @@ export const careerExperiences: readonly CareerExperience[] = [
   {
     slug: 'dce-ufpb',
     title: 'DCE da UFPB',
-    role: 'Coordenador Geral de Finanças e Patrimônio',
+    role: 'Coordenador Geral de Finanças',
     summary: 'Gestão financeira, organização do fluxo de carteiras estudantis e desenvolvimento do Portal da Transparência.',
     competencies: ['Gestão financeira', 'Modelagem de processos', 'Governança', 'Planejamento', 'Transparência'],
     sections: [
@@ -101,7 +101,7 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'representacao-estudantil',
         title: 'Representação e finanças',
         paragraphs: [
-          'Assumi a Coordenação Geral de Finanças e Patrimônio do Diretório Central dos Estudantes da UFPB. A entidade representa estudantes dos quatro campi. Em dezembro de 2026, a Reitoria informou que a universidade tinha 25.582 estudantes matriculados na graduação.',
+          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. A entidade representa estudantes dos quatro campi. Em dezembro de 2026, a Reitoria informou que a universidade tinha 25.582 estudantes matriculados na graduação.',
           'Esses indicadores descrevem a universidade e a abrangência institucional do DCE. Minha participação está concentrada na coordenação financeira e patrimonial.',
         ],
       },
@@ -183,7 +183,6 @@ export const careerExperiences: readonly CareerExperience[] = [
         title: 'Recepção dos ingressantes de 2026.2',
         paragraphs: [
           'Organizei a recepção pelo Centro Acadêmico, articulando os laboratórios LEMA e LAGID e uma aluna embaixadora da Google. A programação também contou com a atlética, monitores, um intercambista e a coordenação do curso.',
-          'Também participei como voluntário das recepções unificadas e estive na reunião em que estudantes levaram à Reitoria o pedido de refeições gratuitas para a recepção.',
         ],
       },
       {

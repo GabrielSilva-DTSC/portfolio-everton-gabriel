@@ -1,4 +1,6 @@
 ---
+import ExperienceList from '../../components/ExperienceList.astro';
+import { technicalExperiences } from '../../data/experiences';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localPath } from '../../utils/paths';
 ---
@@ -18,15 +20,14 @@ import { localPath } from '../../utils/paths';
         <p><a class="text-link" href={localPath('projetos/bi-para-ong/')}>Ler o estudo de caso do TCC</a></p>
       </section>
       <section class="case-section">
-        <h2>Grêmio estudantil</h2>
-        <p>Como vice-presidente, ajudei a organizar competições, atividades culturais e uma campanha coletiva de arrecadação para o Lar Fraterno.</p>
-        <p><a class="text-link" href={`${localPath()}#trajetoria`}>Ver os registros da ETEC na trajetória</a></p>
-      </section>
-      <section class="case-section">
         <h2>Iniciação científica em Comunicação</h2>
         <p>No programa de educação científica da Unisantos, estudei como a Netflix se comunica com clientes nas mídias sociais.</p>
         <p><a class="text-link" href={localPath('projetos/iniciacao-cientifica/')}>Ler sobre a pesquisa</a></p>
       </section>
     </div>
+    <section class="wrap stage-experiences" aria-labelledby="etec-experiences">
+      <h2 id="etec-experiences">Experiências na ETEC</h2>
+      <ExperienceList items={technicalExperiences} />
+    </section>
   </article>
 </BaseLayout>

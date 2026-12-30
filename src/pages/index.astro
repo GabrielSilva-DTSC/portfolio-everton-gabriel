@@ -3,66 +3,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedProjects from '../components/home/FeaturedProjects.astro';
 import Hero from '../components/home/Hero.astro';
 import ResearchFrames from '../components/home/ResearchFrames.astro';
-import MediaFigure from '../components/MediaFigure.astro';
-import MediaGallery from '../components/MediaGallery.astro';
-import { profile, references } from '../data/portfolio';
+import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
 ---
-<BaseLayout
-  home
-  title="Everton Gabriel | Portfólio de Ciência de Dados"
-  description="Projetos de Everton Gabriel, técnico em Administração e graduando em Ciência de Dados para Negócios na UFPB. Análise de dados aplicada a negócios e temas de interesse público."
->
+<BaseLayout title="Everton Gabriel | Portfólio de Ciência de Dados" description={profile.description}>
   <Hero />
-  <FeaturedProjects />
 
-  <section id="trajetoria" class="chapter wrap" aria-labelledby="trajectory-title" tabindex="-1">
-    <div class="home-section-heading">
-      <h2 id="trajectory-title">Trajetória</h2>
-      <p>Da formação técnica em Cubatão à graduação em João Pessoa.</p>
-    </div>
+  <section id="sobre" class="wrap home-skills" aria-labelledby="skills-title" tabindex="-1">
+    <h2 id="skills-title">Competências</h2>
+    <ul role="list"><li>Python e SQL</li><li>Visualização com Power BI e Streamlit</li><li>Pesquisa e análise de dados</li></ul>
+    <a class="text-link" href={localPath('sobre/')}>Mais sobre mim <span aria-hidden="true">→</span></a>
+  </section>
+
+  <FeaturedProjects compact />
+
+  <section id="trajetoria" class="wrap chapter" aria-labelledby="trajectory-title" tabindex="-1">
+    <div class="home-section-heading"><h2 id="trajectory-title">Trajetória</h2></div>
     <div class="trajectory-grid">
-      <article>
-        <h3><a href={localPath('trajetoria/ensino-medio-tecnico/')}>Ensino médio técnico <span aria-hidden="true">→</span></a></h3>
-        <p>Estudei Administração na ETEC, participei do grêmio e fiz iniciação científica em Comunicação na Unisantos.</p>
-        <a class="text-link" href={localPath('projetos/bi-para-ong/')}>Ler o TCC sobre fluxo de caixa e transparência em uma ONG <span aria-hidden="true">→</span></a>
-      </article>
-      <article>
-        <h3><a href={localPath('trajetoria/ensino-superior/')}>Ensino superior <span aria-hidden="true">→</span></a></h3>
-        <p>Na UFPB, aplico análise de dados a questões de negócios e de interesse público e participo da representação estudantil.</p>
-        <a class="text-link" href="#comunidade">Ver participação na comunidade <span aria-hidden="true">↓</span></a>
-      </article>
+      <article><h3><a href={localPath('trajetoria/ensino-medio-tecnico/')}>Ensino médio técnico <span aria-hidden="true">→</span></a></h3><p>Administração, grêmio e iniciação científica em Cubatão.</p></article>
+      <article><h3><a href={localPath('trajetoria/ensino-superior/')}>Ensino superior <span aria-hidden="true">→</span></a></h3><p>Ciência de Dados para Negócios, projetos e experiências na UFPB.</p></article>
     </div>
-    <details class="media-disclosure">
-      <summary>Ver atividades e registros da ETEC</summary>
-      <div class="archive-grid">
-        <article>
-          <h3>Grêmio estudantil</h3>
-          <p>Como vice-presidente, ajudei a organizar competições, atividades culturais e uma campanha coletiva de arrecadação de alimentos para o Lar Fraterno.</p>
-          <a class="text-link" href={references.gremio}>Perfil do grêmio <span aria-hidden="true">↗</span></a>
-          <MediaFigure id="gremio-equipe" />
-        </article>
-        <article>
-          <h3>Power Drinks</h3>
-          <p>Criei a estratégia de pré-venda da equipe em uma atividade de empreendedorismo.</p>
-          <a class="text-link" href={references.powerDrinks}>Perfil do Power Drinks <span aria-hidden="true">↗</span></a>
-          <MediaFigure id="power-drinks" />
-        </article>
-        <article>
-          <h3>Fórum sobre racismo</h3>
-          <p>Cuidei da transmissão ao vivo e da comunicação do fórum nas redes sociais.</p>
-          <a class="text-link" href={references.forum}>Perfil do fórum <span aria-hidden="true">↗</span></a>
-          <MediaFigure id="forum-comunicacao" />
-        </article>
-        <article>
-          <h3>MTEC News: Cubatão</h3>
-          <p>Em 2022, participei da pauta, da pesquisa e da produção do jornal escolar. Também atuei como repórter.</p>
-          <a class="text-link" href={references.jornal}>Assistir ao jornal no YouTube <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-    </details>
-    <MediaGallery ids={['mural-etec', 'doacoes-gremio', 'pedagio-social', 'gremio-fifa', 'halloween-etec', 'curso-grafite']} label="Ver galeria do grêmio e da ETEC" collapsible />
-    <MediaGallery ids={['power-prevenda']} label="Ver a divulgação da pré-venda" collapsible />
+    <div id="comunidade" tabindex="-1">
+      <a class="text-link" href={localPath('experiencias/')}>Explorar experiências e atuação na comunidade <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="theme-research home-research" aria-labelledby="research-title">
@@ -70,53 +33,15 @@ import { localPath } from '../utils/paths';
       <div>
         <p class="eyebrow">Iniciação científica em Comunicação</p>
         <h2 id="research-title">Netflix e o diálogo com clientes nas redes sociais</h2>
-        <p>Na Unisantos, estudei a interação da Netflix com clientes nas mídias sociais como parte da minha iniciação científica no ensino médio.</p>
         <a class="text-link" href={localPath('projetos/iniciacao-cientifica/')}>Ler sobre a pesquisa <span aria-hidden="true">→</span></a>
       </div>
       <ResearchFrames />
     </div>
   </section>
 
-  <section id="comunidade" class="chapter wrap" aria-labelledby="community-title" tabindex="-1">
-    <div class="home-section-heading">
-      <h2 id="community-title">Comunidade</h2>
-      <p>Da atuação no grêmio à representação de estudantes na UFPB.</p>
-    </div>
-    <div class="community-grid">
-      <div class="community-stories">
-        <article>
-          <h3>Centro Acadêmico de Ciência de Dados para Negócios</h3>
-          <p>Cofundei o centro acadêmico e organizei a assembleia de fundação. Atuo nas diretorias de Relações Institucionais e de Cultura, Esporte e Eventos.</p>
-          <a class="text-link" href={references.cacdn}>Perfil do centro acadêmico <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>Recepção e representação estudantil</h3>
-          <p>Organizei a recepção do curso com o centro acadêmico e atuei como voluntário nas recepções unificadas. Também participei da reunião em que estudantes levaram à Reitoria o pedido de refeições gratuitas para a recepção.</p>
-        </article>
-      </div>
-      <MediaFigure id="recepcao-curso" class="community-photo" />
-    </div>
-    <MediaGallery ids={['fundacao-ca-grupo', 'fundacao-ca-assinatura']} label="Ver a fundação do centro acadêmico" collapsible />
-    <MediaGallery ids={['recepcao-unificada', 'doacoes-ufpb', 'cracha-recepcao']} label="Ver as recepções unificadas de 2026" collapsible />
-  </section>
-
-  <section id="sobre" class="about-section chapter" aria-labelledby="about-title" tabindex="-1">
-    <div class="wrap about-grid">
-      <div>
-        <h2 id="about-title">Sobre mim</h2>
-        <p>Cresci em Vila Esperança, em Cubatão, e fui o primeiro da família a ingressar no ensino superior público. Hoje moro em João Pessoa.</p>
-        <p>Nas horas livres, gosto de capoeira, academia, futebol e animes.</p>
-      </div>
-      <MediaGallery ids={['everton-formal', 'capoeira']} label="Ver registros pessoais" collapsible />
-    </div>
-  </section>
-
   <section id="contato" class="contact chapter" aria-labelledby="contact-title" tabindex="-1">
     <div class="wrap contact-inner">
-      <div>
-        <h2 id="contact-title">Contato</h2>
-        <p>Estou aberto a conversar sobre projetos de dados, empresas juniores e programas de embaixadores.</p>
-      </div>
+      <div><h2 id="contact-title">Contato</h2><p>Converse comigo sobre projetos de dados, empresas juniores e programas de embaixadores.</p></div>
       <div class="contact-links">
         {profile.email && <a href={`mailto:${profile.email}`}>E-mail <span aria-hidden="true">↗</span></a>}
         {profile.links.map(link => <a href={link.url} rel="me">{link.label} <span aria-hidden="true">↗</span></a>)}

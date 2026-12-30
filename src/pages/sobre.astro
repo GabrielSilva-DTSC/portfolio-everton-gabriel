@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import { localPath } from '../utils/paths';
+---
+<BaseLayout title="Sobre mim — Everton Gabriel" description="Conheça a formação, os interesses e a trajetória de Everton Gabriel.">
+  <article class="wrap overview-page">
+    <h1>Sobre mim</h1>
+    <div class="about-grid">
+      <div class="reading-copy">
+        <p>Cresci em Vila Esperança, em Cubatão, e fui o primeiro da família a ingressar no ensino superior público. Hoje moro em João Pessoa, onde estudo Ciência de Dados para Negócios na UFPB.</p>
+        <p>Sou técnico em Administração. Conectei essa formação à pesquisa e à análise de dados, com interesse por problemas de negócios e temas de interesse público.</p>
+        <p>Nas horas livres, gosto de capoeira, academia, futebol e animes.</p>
+        <a class="text-link" href={`${localPath()}#contato`}>Entrar em contato <span aria-hidden="true">→</span></a>
+      </div>
+      <MediaGallery ids={['everton-formal', 'capoeira']} label="Registros pessoais" />
+    </div>
+  </article>
+</BaseLayout>
