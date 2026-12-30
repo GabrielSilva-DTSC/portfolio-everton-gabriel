@@ -1,0 +1,16 @@
+---
+import MediaFigure from '../MediaFigure.astro';
+import { profile } from '../../data/portfolio';
+---
+<section id="inicio" class="home-hero wrap" aria-labelledby="hero-title" tabindex="-1">
+  <div class="home-hero-copy">
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="home-hero-focus">Análise de dados para negócios e temas de interesse público</p>
+    <p class="home-hero-description">Sou técnico em Administração e graduando em Ciência de Dados para Negócios na Universidade Federal da Paraíba (UFPB).</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+      <a class="button button-outline" href="#contato">Entrar em contato <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <MediaFigure id="everton-perfil" priority class="home-portrait" sizes="(max-width: 680px) min(74vw, 320px), (max-width: 1000px) 31vw, 365px" />
+</section>

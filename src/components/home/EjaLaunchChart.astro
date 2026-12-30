@@ -1,0 +1,247 @@
+---
+interface LaunchRecord {
+  date: string;
+  amountCents: number | null;
+}
+interface Props {
+  id: string;
+  records?: readonly LaunchRecord[];
+}
+
+const { id, records = [] } = Astro.props;
+const dates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' });
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const formatAmount = (cents: number | null) => cents === null ? 'Sem registro' : money.format(cents / 100);
+const day = 86_400_000;
+const byDate = new Map<number, LaunchRecord['amountCents']>();
+
+for (const { date, amountCents } of records) {
+  const time = Date.parse(date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
+    throw new Error('EjaLaunchChart requer datas válidas no formato AAAA-MM-DD.');
+  }
+  if (byDate.has(time) || (amountCents !== null && !Number.isSafeInteger(amountCents))) {
+    throw new Error('EjaLaunchChart requer um valor em centavos ou null por data, sem duplicatas.');
+  }
+  byDate.set(time, amountCents);
+}
+
+const days = [...byDate.keys()].sort((a, b) => a - b);
+const rows: { iso: string; label: string; daily: number | null; total: number | null }[] = [];
+const firstDay = days[0];
+const lastDay = days.at(-1);
+let runningTotal = 0;
+if (firstDay !== undefined && lastDay !== undefined) {
+  for (let time = firstDay; time <= lastDay; time += day) {
+    const daily = byDate.get(time) ?? null;
+    runningTotal += daily ?? 0;
+    if (!Number.isSafeInteger(runningTotal)) throw new Error('Acumulado fora do intervalo inteiro seguro.');
+    rows.push({
+      iso: new Date(time).toISOString().slice(0, 10),
+      label: dates.format(time),
+      daily,
+      total: daily === null ? null : runningTotal,
+    });
+  }
+}
+
+const modes = [
+  { key: 'daily', label: 'Diário', caption: 'Valor lançado no dia' },
+  { key: 'total', label: 'Acumulado', caption: 'Valor acumulado até o dia' },
+] as const;
+---
+<section class="eja-launch" data-eja-chart aria-labelledby={`${id}-title`}>
+  <h3 id={`${id}-title`}>Valores lançados</h3>
+  {rows.length ? (
+    <>
+      <p class="chart-note">O acumulado soma os lançamentos registrados desde o início do período. Dias sem registro aparecem como lacunas.</p>
+      <div class="chart-controls" data-chart-controls hidden>
+        <fieldset>
+          <legend>Exibição</legend>
+          {modes.map(({ key, label }) => (
+            <label class="chart-mode"><input type="radio" name={`${id}-view`} value={key} data-chart-mode checked={key === 'daily'} /> {label}</label>
+          ))}
+        </fieldset>
+        <label class="date-control" for={`${id}-date`}>
+          Data
+          <select id={`${id}-date`} data-chart-date>
+            {rows.map(row => <option value={row.iso}>{row.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <output class="selected-amount" for={`${id}-date`} data-chart-output hidden></output>
+      {modes.map(({ key, caption }) => {
+        const [min, max] = rows.reduce(
+          ([low, high], row) => [Math.min(low, row[key] ?? 0), Math.max(high, row[key] ?? 0)],
+          [0, 0],
+        );
+        const range = max - min;
+        const baseline = range ? -min / range * 100 : 0;
+        return (
+          <div class="chart-visual" data-chart-series={key} hidden={key !== 'daily'} aria-hidden="true">
+            <p>{caption} (R$)</p>
+            <div class="chart-layout">
+              <div class="chart-axis">
+                {max !== 0 && <span class="chart-max">{formatAmount(max)}</span>}
+                {min !== 0 && <span class="chart-min">{formatAmount(min)}</span>}
+                <span class="chart-zero" style={`--zero: ${baseline}%`}>0</span>
+              </div>
+              <div class="chart-rail" data-chart-rail>
+                <div class="chart-columns" style={`--days: ${rows.length}; --zero: ${baseline}%`}>
+                  {rows.map(row => {
+                    const value = row[key];
+                    const fill = value === null || !range ? 0 : Math.abs(value) / range * 100;
+                    const start = value !== null && value < 0 ? baseline - fill : baseline;
+                    return (
+                      <div class="chart-day" data-chart-day={row.iso}>
+                        <div class="chart-drawing">
+                          {value === null
+                            ? <span class="chart-gap">—</span>
+                            : <span class:list={['chart-bar', { 'chart-dot': value === 0 }]} style={`--start: ${start}%; --fill: ${fill}%`} />}
+                        </div>
+                        <span class="chart-date">{row.label.slice(0, 5)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+            <p class="chart-key"><span>— Sem registro</span><span>● Zero lançado</span></p>
+          </div>
+        );
+      })}
+      <details class="chart-table">
+        <summary>Ver tabela de valores</summary>
+        <table>
+          <caption>Valores lançados por dia, em reais</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Diário</th><th scope="col">Acumulado</th></tr></thead>
+          <tbody>
+            {rows.map(row => (
+              <tr>
+                <th scope="row"><time datetime={row.iso}>{row.label}</time></th>
+                <td>{formatAmount(row.daily)}</td>
+                <td>{formatAmount(row.total)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </>
+  ) : <p class="chart-note">Ainda não há registros para este período.</p>}
+</section>
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('[data-eja-chart]')) {
+    const controls = chart.querySelector<HTMLElement>('[data-chart-controls]');
+    const output = chart.querySelector<HTMLOutputElement>('[data-chart-output]');
+    const date = chart.querySelector<HTMLSelectElement>('[data-chart-date]');
+    if (!controls || !output || !date) continue;
+
+    const series = chart.querySelectorAll<HTMLElement>('[data-chart-series]');
+    const tableRows = chart.querySelectorAll<HTMLTableRowElement>('tbody tr');
+
+    function updateChart() {
+      if (!date || !output) return;
+      const mode = chart.querySelector<HTMLInputElement>('[data-chart-mode]:checked')?.value;
+      const accumulated = mode === 'total';
+      const row = tableRows[date.selectedIndex];
+      const label = row?.cells[0]?.textContent;
+      const value = row?.cells[accumulated ? 2 : 1]?.textContent;
+      output.value = `${label} · ${accumulated ? 'Acumulado' : 'Diário'} · ${value}`;
+      for (const panel of series) {
+        panel.hidden = panel.dataset.chartSeries !== mode;
+        const selected = panel.querySelector<HTMLElement>(`[data-chart-day="${date.value}"]`);
+        panel.querySelector('.is-selected')?.classList.remove('is-selected');
+        selected?.classList.add('is-selected');
+        const rail = panel.querySelector<HTMLElement>('[data-chart-rail]');
+        if (!panel.hidden && selected && rail) {
+          rail.scrollLeft = selected.offsetLeft + (selected.offsetWidth - rail.clientWidth) / 2;
+        }
+      }
+    }
+
+    updateChart();
+    controls.hidden = false;
+    output.hidden = false;
+    controls.addEventListener('change', updateChart);
+  }
+</script>
+
+<style>
+  .eja-launch {
+    --eja-navy: #0b1e3e;
+    --eja-pool: #7392ff;
+    --eja-violet: #643f92;
+    --eja-lime: #d0e075;
+    --eja-surface: #eeeff3;
+    min-width: 0;
+    padding: clamp(14px, 3vw, 32px);
+    border: 1px solid var(--eja-navy);
+    background: var(--eja-surface);
+    color: var(--eja-navy);
+    line-height: 1.5;
+  }
+  .chart-note { margin-top: 8px; }
+  .chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 26px; margin-block: 18px 12px; }
+  fieldset { display: flex; flex-wrap: wrap; min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend, .date-control { font-size: .875rem; font-weight: 750; }
+  .chart-mode { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 4px 10px; cursor: pointer; }
+  input { margin: 0; accent-color: var(--eja-violet); }
+  .date-control { display: grid; gap: 2px; }
+  select { min-height: 44px; padding: 5px 8px; background: white; color: var(--eja-navy); border: 1px solid var(--eja-violet); }
+  .selected-amount {
+    display: block;
+    background: var(--eja-lime);
+    padding: 9px 12px;
+    font-size: .92rem;
+    font-weight: 750;
+  }
+  .chart-visual { --plot-height: 8.5rem; margin-top: 14px; }
+  .chart-visual > p { font-size: .875rem; }
+  .chart-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; padding-top: 12px; }
+  .chart-axis { display: grid; justify-items: end; align-items: end; height: var(--plot-height); position: relative; font-size: .75rem; }
+  .chart-max { align-self: start; }
+  .chart-min { grid-row: 2; }
+  .chart-zero { position: absolute; inset: auto 0 var(--zero); }
+  .chart-rail { overflow-x: auto; position: relative; padding-bottom: 4px; }
+  .chart-columns { display: grid; grid-template-columns: repeat(var(--days), minmax(2.25rem, 1fr)); min-width: max-content; }
+  .chart-day { display: grid; grid-template-rows: var(--plot-height) auto; text-align: center; }
+  .chart-day.is-selected { background: var(--eja-lime); }
+  .chart-drawing { position: relative; border-inline-end: 1px solid #c4cad7; }
+  .chart-drawing::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 var(--zero);
+    border-bottom: 1px solid var(--eja-navy);
+  }
+  .chart-bar {
+    position: absolute;
+    inset: auto 24% var(--start);
+    height: var(--fill);
+    min-height: 1px;
+    background: var(--eja-pool);
+    border: 1px solid var(--eja-violet);
+  }
+  .chart-dot {
+    left: calc(50% - 4px);
+    right: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--eja-navy);
+    border-color: var(--eja-navy);
+  }
+  .chart-gap { position: absolute; top: 45%; left: 50%; transform: translateX(-50%); font-weight: 750; }
+  .chart-date { padding: 4px 2px 1px; font-size: .69rem; white-space: nowrap; }
+  .chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+  .chart-table { margin-top: 12px; border-top: 1px solid var(--eja-violet); }
+  .chart-table summary { min-height: 44px; padding-block: 10px; font-weight: 750; }
+  .chart-table[open] summary { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding-bottom: 6px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #969eae; overflow-wrap: anywhere; }
+  thead { background: var(--eja-navy); color: white; }
+  @media (max-width: 380px) {
+    table { font-size: .77rem; }
+  }
+</style>
