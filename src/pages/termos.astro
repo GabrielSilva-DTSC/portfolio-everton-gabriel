@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localPath } from '../utils/paths';
+---
+<BaseLayout title="Termos de uso — Everton Gabriel" description="Finalidade do portfólio, uso dos materiais, links externos e contato para correções.">
+  <article>
+    <header class="case-hero wrap">
+      <div class="case-intro">
+        <h1>Termos de uso</h1>
+        <p class="case-summary">Minuta para revisão.</p>
+      </div>
+    </header>
+    <div class="case-body wrap">
+      <section class="case-section">
+        <h2>Sobre o portfólio</h2>
+        <p>Este site apresenta a formação, a trajetória e os projetos de Everton Gabriel. Os estudos de caso descrevem atividades e contribuições no contexto em que aconteceram.</p>
+      </section>
+      <section class="case-section">
+        <h2>Uso dos materiais</h2>
+        <p>Ao reutilizar textos, imagens, marcas ou outros materiais, observe os créditos, as licenças e as permissões aplicáveis. Consulte o titular dos direitos quando precisar de autorização.</p>
+      </section>
+      <section class="case-section">
+        <h2>Links externos</h2>
+        <p>Os responsáveis pelos sites, repositórios e perfis externos definem o conteúdo e as condições de uso desses destinos.</p>
+      </section>
+      <section class="case-section">
+        <h2>Correções e privacidade</h2>
+        <p>Para pedir uma correção ou tratar de um material, use os canais na <a href={`${localPath()}#contato`}>seção de contato</a>. Para informações sobre dados pessoais, consulte o <a href={localPath('privacidade/')}>aviso de privacidade</a>.</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

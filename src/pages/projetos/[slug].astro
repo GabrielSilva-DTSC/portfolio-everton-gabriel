@@ -10,13 +10,7 @@ export function getStaticPaths() {
 }
 const { project } = Astro.props;
 const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % projects.length];
-const ciapeSource = 'https://github.com/GabrielSilva-DTSC/CIAPE';
-const links = project.slug === 'ciape'
-  ? (project.links ?? []).filter(link => !link.url.startsWith('https://ciapemvp.streamlit.app/'))
-  : (project.links ?? []);
-if (project.slug === 'ciape' && !links.some(link => link.url.replace(/\/$/, '') === ciapeSource)) {
-  links.unshift({ label: 'Ver o repositório do CIAPE', url: ciapeSource });
-}
+const links = project.links ?? [];
 const isResearch = project.slug === 'iniciacao-cientifica';
 ---
 <BaseLayout title={`${project.title} — Everton Gabriel`} description={project.summary}>

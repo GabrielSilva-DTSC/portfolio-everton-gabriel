@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localPath } from '../utils/paths';
+---
+<BaseLayout title="Aviso de privacidade — Everton Gabriel" description="Como a hospedagem e os canais de contato do portfólio se relacionam com dados pessoais e como solicitar informações.">
+  <article>
+    <header class="case-hero wrap">
+      <div class="case-intro">
+        <h1>Aviso de privacidade</h1>
+        <p class="case-summary">Minuta para revisão. O aviso descreve as práticas verificadas nesta versão do portfólio de Everton Gabriel.</p>
+      </div>
+    </header>
+    <div class="case-body wrap">
+      <section class="case-section">
+        <h2>Navegação e hospedagem</h2>
+        <p>O site é hospedado no GitHub Pages, que registra e armazena o endereço IP das visitas para segurança, conforme a <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">documentação de hospedagem</a>. Consulte também a <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>.</p>
+        <p>Esta versão do portfólio não integra medição de audiência nem usa cookies próprios de rastreamento.</p>
+      </section>
+      <section class="case-section">
+        <h2>Contato e links externos</h2>
+        <p>O link de e-mail abre seu aplicativo de mensagens. Se você enviar uma mensagem, o endereço de retorno, o conteúdo e os anexos que incluir poderão ser usados para receber e responder seu contato.</p>
+        <p>Ao seguir links para perfis ou sites externos, consulte as informações de privacidade do destino. O prazo de guarda das mensagens e as condições de acesso à caixa de contato ainda estão em revisão.</p>
+      </section>
+      <section class="case-section">
+        <h2>Seus direitos e como entrar em contato</h2>
+        <p>Nos termos da LGPD, você pode solicitar confirmação do tratamento, acesso, correção e informações sobre compartilhamento. Também pode pedir anonimização, bloqueio, eliminação ou portabilidade nas hipóteses aplicáveis, bem como se opor a tratamento em desconformidade com a lei. Quando o tratamento se basear no seu consentimento, você pode revogá-lo e solicitar a eliminação dos dados, observadas as exceções legais.</p>
+        <p>Para pedir informações, fazer uma solicitação sobre um material publicado ou exercer seus direitos, utilize o e-mail indicado na <a href={`${localPath()}#contato`}>seção de contato do portfólio</a>. Se a solicitação não for resolvida, consulte o <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">canal de petição da ANPD</a>.</p>
+        <p><a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">Conhecer os direitos dos titulares na ANPD</a> · <a href={localPath('termos/')}>Consultar os termos de uso</a></p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

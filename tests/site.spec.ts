@@ -3,7 +3,17 @@ import AxeBuilder from '@axe-core/playwright';
 import process from 'node:process';
 
 const base = process.env.BASE_PATH || '/';
-const routes = ['', 'projetos/ciape/', 'projetos/bi-para-ong/', 'projetos/iniciacao-cientifica/', '404.html'];
+const routes = [
+  '',
+  'projetos/ciape/',
+  'projetos/bi-para-ong/',
+  'projetos/iniciacao-cientifica/',
+  'trajetoria/ensino-medio-tecnico/',
+  'trajetoria/ensino-superior/',
+  'termos/',
+  'privacidade/',
+  '404.html',
+];
 
 for (const width of [320, 390, 768, 1440]) {
   test(`páginas sem transbordamento e recursos válidos em ${width}px`, async ({ page }) => {
@@ -60,7 +70,11 @@ test('conteúdo e navegação continuam disponíveis sem JavaScript', async ({ b
   const page = await context.newPage();
   await page.goto(`http://127.0.0.1:4331${base}`);
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.getByRole('navigation')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+  const legal = page.getByRole('navigation', { name: 'Termos e privacidade' });
+  await legal.getByRole('link', { name: 'Privacidade' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aviso de privacidade');
+  await page.goBack();
   await page.locator('.project-info').getByRole('link', { name: 'CIAPE' }).click();
   await expect(page.locator('h1')).toHaveText('CIAPE');
   await context.close();
