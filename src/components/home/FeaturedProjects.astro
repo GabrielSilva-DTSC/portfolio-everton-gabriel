@@ -2,6 +2,7 @@
 import { localPath } from '../../utils/paths';
 import { projectCatalog } from '../../data/technical-projects';
 import { getProjectLinks } from '../../utils/project-links';
+import TechnologyStack from '../TechnologyStack.astro';
 
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
@@ -21,41 +22,22 @@ const featured = projectCatalog.filter(project => project.highlight).map(project
         <article class="featured-card">
           <div class="project-info">
             <p class="eyebrow">{project.category}</p>
-            <div class="project-icon" aria-label={`Símbolo de ${project.title}`}>
-              {project.slug === 'ciape' && (
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <rect x="5" y="7" width="38" height="34" rx="5"></rect>
-                  <path d="M13 33V16h9m-9 8h15m-6-8 9 17"></path>
-                </svg>
-              )}
-              {project.slug === 'olist' && (
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <ellipse cx="24" cy="12" rx="14" ry="6"></ellipse>
-                  <path d="M10 12v11c0 3.3 6.3 6 14 6s14-2.7 14-6V12M10 23v11c0 3.3 6.3 6 14 6s14-2.7 14-6V23"></path>
-                </svg>
-              )}
-              {project.slug === 'mdne' && (
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M8 12h32v24H8zM14 18h20M14 24h12M14 30h16"></path>
-                  <circle cx="34" cy="30" r="4"></circle>
-                  <path d="m32 28 4 4m0-4-4 4"></path>
-                </svg>
-              )}
-              <span>{project.title}</span>
-              {project.slug === 'mdne' && <span class="codex-mark" aria-label="Símbolo Codex">Codex</span>}
-            </div>
             <h3><a href={localPath(`projetos/${project.slug}/`)}>{project.title} <span aria-hidden="true">→</span></a></h3>
             <p class="project-problem">{project.highlight?.problem}</p>
             {project.highlight?.scope && <p class="project-scope">{project.highlight.scope}</p>}
+            <TechnologyStack technologies={project.technologies ?? []} />
           </div>
           {!compact && <dl class="project-facts">
             <div><dt>Estágio</dt><dd>{project.presentation}</dd></div>
-            <div><dt>Tecnologias</dt><dd>{project.highlight?.tools}</dd></div>
             <div><dt>Minha contribuição</dt><dd>{project.role}</dd></div>
           </dl>}
           {(actions.length > 0 || (!compact && resources.length > 0)) && <div class="project-links">
-            {actions.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}
-            {!compact && resources.map(link => <a class="text-link" href={link.url} aria-label={`${link.label} · ${project.title}`}>{link.label} <span aria-hidden="true">↗</span></a>)}
+            {!compact && resources.length > 0 && <div class="project-resources">
+              {resources.map(link => <a class="text-link" href={link.url} aria-label={`${link.label} · ${project.title}`}>{link.label} <span aria-hidden="true">↗</span></a>)}
+            </div>}
+            {actions.length > 0 && <div class="project-actions">
+              {actions.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}
+            </div>}
           </div>}
         </article>
       ))}

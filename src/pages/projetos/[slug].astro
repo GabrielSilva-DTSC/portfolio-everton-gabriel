@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaFigure from '../../components/MediaFigure.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
+import TechnologyStack from '../../components/TechnologyStack.astro';
 import ResearchFrames from '../../components/home/ResearchFrames.astro';
 import { projectCatalog } from '../../data/technical-projects';
 import { getProjectLinks } from '../../utils/project-links';
@@ -37,7 +38,7 @@ const title = isResearch ? 'Netflix e o diálogo com clientes nas redes sociais'
         <div><dt>Contexto</dt><dd>{project.context}</dd></div>
         {project.period && <div><dt>Período</dt><dd><time datetime={project.period}>{project.period}</time></dd></div>}
         {project.presentation && <div><dt>Estágio</dt><dd>{project.presentation}</dd></div>}
-        {project.highlight && <div><dt>Tecnologias</dt><dd>{project.highlight.tools}</dd></div>}
+        {project.technologies?.length && <div><dt>Tecnologias</dt><dd><TechnologyStack technologies={project.technologies} /></dd></div>}
       </dl>
       {!!project.gallery?.length && <div class="case-gallery">
         <MediaFigure id={project.gallery[0]} sizes="(max-width: 1050px) 89vw, 1000px" />

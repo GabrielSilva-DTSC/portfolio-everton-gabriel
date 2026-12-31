@@ -230,8 +230,8 @@
   .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
   .featured-card {
     --line: #71877e;
-    display: grid;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     padding: clamp(18px, 3vw, 36px);
     background: var(--surface);
@@ -242,49 +242,39 @@
   .featured-projects .all-projects { margin-top: 16px; color: var(--paper); }
   .featured-card:focus-within, .trajectory-grid article:focus-within { box-shadow: inset 0 0 0 2px var(--signal, var(--petrol)); }
   .featured-card:active, .trajectory-grid article:active { box-shadow: inset 0 0 0 3px var(--signal, var(--petrol)); }
-  .project-info .eyebrow { color: var(--petrol); margin-bottom: 10px; }
-  .project-icon {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin: 0 0 8px;
-    color: var(--petrol);
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-  }
-  .project-icon svg {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .codex-mark {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding-inline: 8px;
-    color: var(--ink);
-    background: #a8d8cc;
-    border-color: #a8d8cc;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    font-size: .68rem;
-  }
-  .project-info h3 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
-  .project-info h3 a { text-decoration-color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .13em; }
+  .project-info, .project-facts { min-width: 0; }
+  .project-info .eyebrow { color: var(--petrol); margin-bottom: 10px; overflow-wrap: anywhere; }
+  .project-info h3 { font-size: clamp(1.8rem, 3.1vw, 2.7rem); line-height: 1.08; overflow-wrap: anywhere; }
+  .project-info h3 a { text-decoration-color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .13em; overflow-wrap: anywhere; }
   .project-info h3 a:hover { text-decoration-thickness: 2px; }
   .project-info h3 a span { font: inherit; color: var(--petrol); }
+  .project-problem, .project-scope { overflow-wrap: anywhere; }
   .project-problem { margin-top: 8px; }
   .project-facts { display: grid; gap: 12px; margin-top: 20px; }
   .project-facts dt { color: var(--petrol); font-size: .77rem; font-weight: 800; }
-  .project-facts dd { color: var(--ink); font-size: .925rem; }
-  .project-links, .case-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 14px; }
+  .project-facts dd { color: var(--ink); font-size: .925rem; overflow-wrap: anywhere; }
+  .technology-stack { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .featured-card .technology-stack { margin-top: 14px; }
+  .case-meta .technology-stack { margin-top: 4px; }
+  .technology-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 4px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: .72rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .technology-chip img { width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+  .technology-chip span { min-width: 0; overflow-wrap: anywhere; }
+  .project-links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 14px; min-width: 0; }
+  .project-resources, .project-actions { display: flex; flex-wrap: wrap; column-gap: 18px; min-width: 0; }
+  .project-links .text-link { min-width: 0; overflow-wrap: anywhere; }
+  .case-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 14px; }
   .text-link, .source-link {
     display: inline-block;
     min-height: 44px;
@@ -355,7 +345,7 @@
   .case-meta { display: flex; flex-wrap: wrap; gap: 18px 36px; border-block: 1px solid var(--line); padding-block: 18px; margin-top: 32px; }
   .case-meta > div { flex: 1 1 180px; }
   .case-meta dt { color: var(--accent); font-size: .75rem; font-weight: 800; margin-bottom: 4px; }
-  .case-meta dd { font-size: .95rem; }
+  .case-meta dd { min-width: 0; font-size: .95rem; overflow-wrap: anywhere; }
   .case-gallery { max-width: 1000px; margin: 36px auto 0; }
   .case-body { width: min(100%, 950px); padding-bottom: clamp(48px, 6vw, 86px); }
   .case-section { padding-block: 22px; border-top: 1px solid var(--line); }

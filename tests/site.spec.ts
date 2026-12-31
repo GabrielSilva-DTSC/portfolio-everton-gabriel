@@ -112,6 +112,75 @@ test('conteúdo e navegação continuam disponíveis sem JavaScript', async ({ b
   await context.close();
 });
 
+test('ícones de tecnologia e CTAs dos projetos se mantêm responsivos e navegáveis', async ({ page }) => {
+  const widths = [360, 390, 768, 1280, 1440, 1790];
+  const expectedTechnologies = [
+    ['Pandas', 'Streamlit'],
+    ['PostgreSQL', 'DBeaver', 'Supabase'],
+    ['YouTube Data API', 'Pandas', 'spaCy', 'pysentimiento', 'Sentence Transformers', 'scikit-learn', 'Whisper', 'Plotly', 'Streamlit', 'Codex'],
+  ];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const route of ['', 'projetos/']) {
+      await page.goto(`${base}${route}`);
+      await page.evaluate(() => document.fonts.ready);
+      const cards = page.locator('.featured-card');
+      await expect(cards).toHaveCount(3);
+
+      for (let index = 0; index < expectedTechnologies.length; index += 1) {
+        const card = cards.nth(index);
+        await expect(card.locator('.technology-chip span')).toHaveText(expectedTechnologies[index]);
+        const icons = card.locator('.technology-chip img');
+        await expect(icons).toHaveCount(expectedTechnologies[index].length);
+        await Promise.all((await icons.all()).map(icon => icon.evaluate(image => (image as HTMLImageElement).decode())));
+        expect(await icons.evaluateAll(images => images.every(image => {
+          const icon = image as HTMLImageElement;
+          return icon.complete && icon.naturalWidth > 0 && icon.width === 16 && icon.height === 16;
+        }))).toBe(true);
+      }
+
+      const overflow = await cards.evaluateAll(elements => elements.some(card => {
+        const nodes = [card, ...Array.from(card.querySelectorAll('*'))];
+        return nodes.some(node => node.scrollWidth > node.clientWidth + 1);
+      }));
+      expect(overflow, `cartão com transbordo em ${width}px na rota ${route}`).toBe(false);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+      if (width >= 1280) {
+        const actionLayout = await cards.evaluateAll(elements => elements.map(card => {
+          const rect = card.getBoundingClientRect();
+          const actionTop = card.querySelector('.project-actions a')!.getBoundingClientRect().top;
+          return { cardTop: Math.round(rect.top), cardBottom: Math.round(rect.bottom), actionTop: Math.round(actionTop) };
+        }));
+        const actionTops = actionLayout.map(card => card.actionTop);
+        expect(Math.max(...actionTops) - Math.min(...actionTops), `CTAs desalinhados em ${width}px na rota ${route}: ${JSON.stringify(actionLayout)}`).toBeLessThanOrEqual(2);
+      }
+    }
+  }
+
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.goto(`${base}projetos/`);
+  const ciapeCard = page.locator('.featured-card').first();
+  const demo = ciapeCard.getByRole('link', { name: 'Abrir demonstração' });
+  await expect(demo).toHaveAttribute('href', 'https://ciapemvp.streamlit.app/');
+  await demo.focus();
+  await expect(demo).toBeFocused();
+  await ciapeCard.locator('.project-info h3 a').click();
+  await expect(page).toHaveURL(`${base}projetos/ciape/`);
+  await expect(page.locator('.case-meta .technology-chip span')).toHaveText(['Pandas', 'Streamlit']);
+
+  for (const [slug, technologies] of [['ciape', expectedTechnologies[0]], ['olist', expectedTechnologies[1]], ['mdne', expectedTechnologies[2]]] as const) {
+    await page.goto(`${base}projetos/${slug}/`);
+    const chips = page.locator('.case-meta .technology-chip');
+    await expect(chips.locator('span')).toHaveText(technologies);
+    const icons = chips.locator('img');
+    await expect(icons).toHaveCount(technologies.length);
+    await Promise.all((await icons.all()).map(icon => icon.evaluate(image => (image as HTMLImageElement).decode())));
+    expect(await icons.evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  }
+});
+
 test('movimento reduzido e todos os destinos internos válidos', async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const checked = new Set<string>();

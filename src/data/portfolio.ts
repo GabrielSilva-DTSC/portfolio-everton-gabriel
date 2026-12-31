@@ -43,13 +43,16 @@ export type Project = {
   context: string;
   period?: string;
   presentation?: string;
-  highlight?: { problem: string; tools: string; scope?: string };
+  highlight?: { problem: string; scope?: string };
+  technologies?: ProjectTechnology[];
   evidenceNote?: string;
   gallery?: MediaId[];
   summary: string;
   links?: { label: string; url: string }[];
   sections: { title: string; text: string }[];
 };
+
+export type ProjectTechnology = { name: string; icon: string };
 
 export const projects: Project[] = [
   {
@@ -58,9 +61,12 @@ export const projects: Project[] = [
     presentation: 'MVP acadêmico',
     highlight: {
       problem: 'Organizar informações dispersas sobre os auxílios da UFPB em uma consulta por campus e modalidade.',
-      tools: 'Pandas e Streamlit',
       scope: 'Editais de quatro campi da UFPB',
     },
+    technologies: [
+      { name: 'Pandas', icon: 'pandas' },
+      { name: 'Streamlit', icon: 'streamlit' },
+    ],
     role: 'Preparei a base de consulta a partir dos editais e desenvolvi o aplicativo.', context: 'Análise de Dados · Ciência de Dados para Negócios · UFPB',
     gallery: ['ciape-consulta', 'ciape-inicio'],
     evidenceNote: 'As capturas mostram uma versão anterior do MVP. O repositório público reúne o código, a documentação e a descrição das fontes. Os editais oficiais da UFPB são a referência para requisitos e prazos.',
