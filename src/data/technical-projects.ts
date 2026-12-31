@@ -11,7 +11,7 @@ export const technicalProjects: Project[] = [
     role: 'Implementação da aplicação Streamlit',
     highlight: {
       problem: 'Explorar pedidos e seus vínculos em uma base de comércio eletrônico.',
-      tools: 'PostgreSQL, SQL, Python e Streamlit',
+      tools: 'PostgreSQL, DBeaver e Supabase',
     },
     context: 'Projeto acadêmico de banco de dados',
     presentation: 'Aplicação local com PostgreSQL',
@@ -42,13 +42,13 @@ export const technicalProjects: Project[] = [
     ],
   },
   {
-    slug: 'mdne', number: '05', title: 'MDNE',
+    slug: 'mdne', number: '05', title: 'Processamento de linguagem natural na Web',
     subtitle: 'Análise exploratória de comentários e transcrições sobre IDEs.',
     category: 'Dados · Processamento de linguagem natural', theme: 'data',
     role: 'Mapas de agrupamentos de comentários e segmentos transcritos',
     highlight: {
       problem: 'Identificar opiniões e dificuldades em comentários e vídeos sobre ferramentas de desenvolvimento.',
-      tools: 'Python, Streamlit, Sentence Transformers e Whisper',
+      tools: 'YouTube Data API v3, pandas, spaCy, pysentimiento, Sentence Transformers, scikit-learn, Whisper, Plotly e Streamlit. Codex no desenvolvimento.',
       scope: '1.958 comentários na validação dos agrupamentos',
     },
     context: 'Demonstração acadêmica em equipe',
@@ -56,7 +56,8 @@ export const technicalProjects: Project[] = [
     summary: 'O projeto explora menções a IDEs, sentimentos e padrões de conteúdo em comentários e trechos transcritos de vídeos. Minha contribuição foi tornar os agrupamentos exploráveis por meio de mapas.',
     evidenceNote: 'O pull request atribui a Everton os mapas e alterações documentadas nele. As métricas e o processamento das outras etapas descrevem entregas da equipe.',
     links: [
-      { label: 'Repositório do MDNE', url: mdneRepository },
+      { label: 'Repositório do projeto de PLN', url: mdneRepository },
+      { label: 'Como executar o painel localmente', url: `${mdneRepository}#abrir-o-painel` },
       { label: 'Registro da contribuição nos mapas', url: `${mdneRepository}/pull/3` },
       { label: 'Método e limites da projeção de segmentos', url: `${mdneRepository}/blob/ffbe1dd69603b1c674c8411d98f70953a09fa936/docs/EMBEDDINGS_AUDIO.md` },
     ],

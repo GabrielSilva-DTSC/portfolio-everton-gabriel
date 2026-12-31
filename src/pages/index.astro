@@ -6,12 +6,12 @@ import ResearchFrames from '../components/home/ResearchFrames.astro';
 import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
 ---
-<BaseLayout title="Everton Gabriel | Portfólio de Ciência de Dados" description={profile.description}>
+<BaseLayout title={`${profile.name} | ${profile.degree} na ${profile.university}`} description={profile.description}>
   <Hero />
 
   <section id="sobre" class="wrap home-skills" aria-labelledby="skills-title" tabindex="-1">
     <h2 id="skills-title">Competências</h2>
-    <ul role="list"><li>Python e SQL</li><li>Visualização com Power BI e Streamlit</li><li>Pesquisa e análise de dados</li></ul>
+    <ul role="list">{profile.competencies.map(competency => <li>{competency}</li>)}</ul>
     <a class="text-link" href={localPath('sobre/')}>Mais sobre mim <span aria-hidden="true">→</span></a>
   </section>
 

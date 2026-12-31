@@ -24,7 +24,7 @@ export type CareerExperience = {
   competencies: readonly string[];
   sections: readonly CareerSection[];
   sources: readonly CareerLink[];
-  photo: CareerPhoto;
+  photo?: CareerPhoto;
 };
 
 const photoWidths = [360, 720, 1200] as const;
@@ -94,15 +94,15 @@ export const careerExperiences: readonly CareerExperience[] = [
     slug: 'dce-ufpb',
     title: 'DCE da UFPB',
     role: 'Coordenador Geral de Finanças',
-    summary: 'Gestão financeira, organização do fluxo de carteiras estudantis e desenvolvimento do Portal da Transparência.',
+    summary: 'Em 2026, a UFPB reunia mais de 39 mil estudantes, com quatro campi e presença em seis cidades. O DCE representa estudantes dos quatro campi.',
     competencies: ['Gestão financeira', 'Modelagem de processos', 'Governança', 'Planejamento', 'Transparência'],
     sections: [
       {
         id: 'representacao-estudantil',
         title: 'Representação e finanças',
         paragraphs: [
-          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. A entidade representa estudantes dos quatro campi. Em dezembro de 2026, a Reitoria informou que a universidade tinha 25.582 estudantes matriculados na graduação.',
-          'Esses indicadores descrevem a universidade e a abrangência institucional do DCE. Minha participação está concentrada na coordenação financeira e patrimonial.',
+          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. Em novembro de 2026, a UFPB divulgou 25.582 estudantes matriculados na graduação. O balanço de dezembro de 2026 informou mais de 39 mil estudantes no conjunto da graduação, pós-graduação e cursos técnicos.',
+          'A estrutura multicampi abrange João Pessoa, Santa Rita, Areia, Bananeiras, Rio Tinto e Mamanguape. Esses números dão contexto à representação institucional do DCE. Minha atuação está concentrada na coordenação financeira e patrimonial.',
         ],
       },
       {
@@ -122,7 +122,9 @@ export const careerExperiences: readonly CareerExperience[] = [
     ],
     sources: [
       { label: 'Posse e representação nos campi · DCE/UFPB', href: 'https://www.dceufpb.org/not%C3%ADcias/toma-posse-a-nova-gest%C3%A3o-dce-o-amanh%C3%A3-%C3%A9-coletivo-na-ufpb' },
-      { label: 'Matrículas na graduação · UFPB, dezembro de 2026', href: 'https://www.ufpb.br/gestao/ufpb-realiza-reuniao-de-avaliacao-anual-e-planejamento-institucional-para-2027/' },
+      { label: 'Matrículas na graduação · UFPB, novembro de 2026', href: 'https://www.ufpb.br/noticias/ufpb-que-transforma-evento-marca-dois-anos-da-gestao-e-apresenta-resultados-da-universidade/' },
+      { label: 'Estudantes em todos os níveis e campi · UFPB, dezembro de 2026', href: 'https://www.ufpb.br/painel-de-destaques/ufpb-completa-71-anos-como-espaco-de-formacao-conhecimento-e-transformacao-de-vidas/' },
+      { label: 'Estrutura multicampi e presença nas seis cidades · Autoavaliação Institucional de 2025', href: 'https://www.ccae.ufpb.br/cpa/contents/relatorios/relatorios-de-autoavaliacao-institucional/2025-relatorio-autoavaliacao-institucional.pdf#page=11' },
     ],
     photo: careerPhoto(
       'dce-posse', 675,
@@ -202,5 +204,22 @@ export const careerExperiences: readonly CareerExperience[] = [
       'Recepção dos ingressantes de Ciência de Dados para Negócios pelo Centro Acadêmico.',
       'Acervo fornecido e identificado por Everton Gabriel.',
     ),
+  },
+  {
+    slug: 'comissao-integridade-academica',
+    title: 'Comissão de Integridade Acadêmica do CCSA',
+    role: 'Participação na comissão',
+    summary: 'Discussões sobre plágio e uso de inteligência artificial no Centro de Ciências Sociais Aplicadas da UFPB.',
+    competencies: ['Integridade acadêmica', 'Uso responsável de inteligência artificial'],
+    sections: [
+      {
+        id: 'plagio-e-inteligencia-artificial',
+        title: 'Plágio e inteligência artificial',
+        paragraphs: [
+          'Participei da Comissão de Integridade Acadêmica do Centro de Ciências Sociais Aplicadas da UFPB, com discussões sobre plágio e uso de inteligência artificial em atividades acadêmicas.',
+        ],
+      },
+    ],
+    sources: [],
   },
 ];
