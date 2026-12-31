@@ -24,6 +24,10 @@ const srcset = media.variants.map(variant => `${localPath(variant.src)} ${varian
   </a>
   <figcaption>
     <span class="media-caption">{media.caption}</span>
-    <span class="media-credit">{media.credit}{media.sourceUrl && <> · <a href={media.sourceUrl}>Ver fonte <span aria-hidden="true">↗</span></a></>}</span>
+    {(media.credit || media.sourceUrl) && <span class="media-credit">
+      {media.credit}
+      {media.credit && media.sourceUrl && ' · '}
+      {media.sourceUrl && <a href={media.sourceUrl}>Ver fonte <span aria-hidden="true">↗</span></a>}
+    </span>}
   </figcaption>
 </figure>

@@ -13,7 +13,7 @@ export type CareerPhoto = {
   variants: readonly { src: string; width: number }[];
   alt: string;
   caption: string;
-  credit: string;
+  credit?: string;
 };
 
 export type CareerExperience = {
@@ -29,7 +29,7 @@ export type CareerExperience = {
 
 const photoWidths = [360, 720, 1200] as const;
 
-function careerPhoto(id: string, height: number, alt: string, caption: string, credit: string): CareerPhoto {
+function careerPhoto(id: string, height: number, alt: string, caption: string, credit?: string): CareerPhoto {
   const base = `media/carreira/${id}`;
   return {
     src: `${base}-1200.webp`,
@@ -101,7 +101,7 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'representacao-estudantil',
         title: 'Representação e finanças',
         paragraphs: [
-          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. A UFPB informou 25.582 estudantes matriculados na graduação no balanço divulgado em 14 de dezembro de 2026. O balanço institucional de 2 de dezembro informou mais de 39 mil estudantes no conjunto da graduação, pós-graduação e cursos técnicos.',
+          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. Na divulgação de 9 de novembro de 2026, a UFPB informou 25.582 estudantes matriculados na graduação. O balanço institucional de 2 de dezembro informou mais de 39 mil estudantes no conjunto da graduação, pós-graduação e cursos técnicos.',
           'A estrutura multicampi abrange João Pessoa, Santa Rita, Areia, Bananeiras, Rio Tinto e Mamanguape. A unidade de Santa Rita é vinculada ao Campus I. Esses números dão contexto à representação institucional do DCE. Minha atuação está concentrada na coordenação financeira e patrimonial.',
         ],
       },
@@ -122,7 +122,7 @@ export const careerExperiences: readonly CareerExperience[] = [
     ],
     sources: [
       { label: 'Posse e representação nos campi · DCE/UFPB', href: 'https://www.dceufpb.org/not%C3%ADcias/toma-posse-a-nova-gest%C3%A3o-dce-o-amanh%C3%A3-%C3%A9-coletivo-na-ufpb' },
-      { label: 'Matrículas na graduação · UFPB, novembro de 2026', href: 'https://www.ufpb.br/noticias/ufpb-que-transforma-evento-marca-dois-anos-da-gestao-e-apresenta-resultados-da-universidade/' },
+      { label: 'Matrículas na graduação · UFPB, 9 de novembro de 2026', href: 'https://www.ufpb.br/noticias/ufpb-que-transforma-evento-marca-dois-anos-da-gestao-e-apresenta-resultados-da-universidade/' },
       { label: 'Estudantes em todos os níveis e campi · UFPB, dezembro de 2026', href: 'https://www.ufpb.br/painel-de-destaques/ufpb-completa-71-anos-como-espaco-de-formacao-conhecimento-e-transformacao-de-vidas/' },
       { label: 'Quatro campi e seis municípios · Calendário acadêmico da UFPB', href: 'https://www.ufpb.br/noticias/ufpb-define-calendarios-academicos-dos-cursos-presenciais-para-o-ano-de-2027/' },
     ],
@@ -130,7 +130,6 @@ export const careerExperiences: readonly CareerExperience[] = [
       'dce-posse', 675,
       'Registro de grupo no evento de posse da gestão do DCE da UFPB.',
       'Posse de Everton na coordenação de finanças do DCE/UFPB.',
-      'Acervo fornecido e identificado por Everton Gabriel.',
     ),
   },
   {
@@ -163,7 +162,6 @@ export const careerExperiences: readonly CareerExperience[] = [
       'sondagem-encontro', 1600,
       'Grupo do Sondagem PB reunido diante de uma parede laranja.',
       'Encontro do projeto de extensão Sondagem PB.',
-      'Acervo fornecido e identificado por Everton Gabriel.',
     ),
   },
   {
@@ -202,7 +200,6 @@ export const careerExperiences: readonly CareerExperience[] = [
       'cacdn-recepcao', 1600,
       'Grupo da recepção reunido ao lado da placa do Centro de Ciências Sociais Aplicadas da UFPB.',
       'Recepção dos ingressantes de Ciência de Dados para Negócios pelo Centro Acadêmico.',
-      'Acervo fornecido e identificado por Everton Gabriel.',
     ),
   },
   {

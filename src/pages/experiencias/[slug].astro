@@ -35,7 +35,10 @@ const photoSrcset = photo?.variants.map(variant => `${localPath(variant.src)} ${
             <img src={localPath(photo.src)} srcset={photoSrcset} sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1000px) 41vw, 490px" width={photo.width} height={photo.height} alt={photo.alt} decoding="async" />
             <span class="media-expand" aria-hidden="true">↗</span>
           </a>
-          <figcaption><span class="media-caption">{photo.caption}</span><span class="media-credit">{photo.credit}</span></figcaption>
+          <figcaption>
+            <span class="media-caption">{photo.caption}</span>
+            {photo.credit && <span class="media-credit">{photo.credit}</span>}
+          </figcaption>
         </figure>}
       </div>
       {item.slug === 'centro-academico' && <div class="case-gallery">
