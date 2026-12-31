@@ -5,6 +5,7 @@ const personal = 'Acervo de Everton Gabriel';
 const gremio = { credit: 'Registro: Grêmio Serra do Mar', sourceUrl: 'https://www.instagram.com/gremio_serra_do_mar/' };
 
 const descriptions = {
+  'everton-aurora': { alt: 'Retrato de Everton Gabriel com óculos, camiseta azul, lanyard vermelho e crachá do Aurora.', caption: 'Everton Gabriel no Aurora', credit: personal },
   'everton-perfil': { alt: 'Retrato de Everton Gabriel, de óculos redondos e camiseta cinza.', caption: 'Everton Gabriel', credit: personal },
   'everton-formal': { alt: 'Everton Gabriel com terno azul e gravata, diante de um arranjo de flores brancas.', caption: 'Um registro da minha trajetória.', credit: personal },
   'recepcao-curso': { alt: 'Participantes da recepção do curso reunidos junto à placa do CCSA da UFPB, ao anoitecer.', caption: 'Recepção de Ciência de Dados para Negócios · 2026.2. Encontro que organizei pelo centro acadêmico.', credit: personal },
