@@ -101,8 +101,8 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'representacao-estudantil',
         title: 'Representação e finanças',
         paragraphs: [
-          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. Em novembro de 2026, a UFPB divulgou 25.582 estudantes matriculados na graduação. O balanço de dezembro de 2026 informou mais de 39 mil estudantes no conjunto da graduação, pós-graduação e cursos técnicos.',
-          'A estrutura multicampi abrange João Pessoa, Santa Rita, Areia, Bananeiras, Rio Tinto e Mamanguape. Esses números dão contexto à representação institucional do DCE. Minha atuação está concentrada na coordenação financeira e patrimonial.',
+          'Assumi a Coordenação Geral de Finanças do Diretório Central dos Estudantes da UFPB. A UFPB informou 25.582 estudantes matriculados na graduação no balanço divulgado em 14 de dezembro de 2026. O balanço institucional de 2 de dezembro informou mais de 39 mil estudantes no conjunto da graduação, pós-graduação e cursos técnicos.',
+          'A estrutura multicampi abrange João Pessoa, Santa Rita, Areia, Bananeiras, Rio Tinto e Mamanguape. A unidade de Santa Rita é vinculada ao Campus I. Esses números dão contexto à representação institucional do DCE. Minha atuação está concentrada na coordenação financeira e patrimonial.',
         ],
       },
       {
@@ -124,7 +124,7 @@ export const careerExperiences: readonly CareerExperience[] = [
       { label: 'Posse e representação nos campi · DCE/UFPB', href: 'https://www.dceufpb.org/not%C3%ADcias/toma-posse-a-nova-gest%C3%A3o-dce-o-amanh%C3%A3-%C3%A9-coletivo-na-ufpb' },
       { label: 'Matrículas na graduação · UFPB, novembro de 2026', href: 'https://www.ufpb.br/noticias/ufpb-que-transforma-evento-marca-dois-anos-da-gestao-e-apresenta-resultados-da-universidade/' },
       { label: 'Estudantes em todos os níveis e campi · UFPB, dezembro de 2026', href: 'https://www.ufpb.br/painel-de-destaques/ufpb-completa-71-anos-como-espaco-de-formacao-conhecimento-e-transformacao-de-vidas/' },
-      { label: 'Estrutura multicampi e presença nas seis cidades · Autoavaliação Institucional de 2025', href: 'https://www.ccae.ufpb.br/cpa/contents/relatorios/relatorios-de-autoavaliacao-institucional/2025-relatorio-autoavaliacao-institucional.pdf#page=11' },
+      { label: 'Quatro campi e seis municípios · Calendário acadêmico da UFPB', href: 'https://www.ufpb.br/noticias/ufpb-define-calendarios-academicos-dos-cursos-presenciais-para-o-ano-de-2027/' },
     ],
     photo: careerPhoto(
       'dce-posse', 675,
@@ -208,7 +208,7 @@ export const careerExperiences: readonly CareerExperience[] = [
   {
     slug: 'comissao-integridade-academica',
     title: 'Comissão de Integridade Acadêmica do CCSA',
-    role: 'Participação na comissão',
+    role: 'Representante discente na CIAC/CCSA',
     summary: 'Discussões sobre plágio e uso de inteligência artificial no Centro de Ciências Sociais Aplicadas da UFPB.',
     competencies: ['Integridade acadêmica', 'Uso responsável de inteligência artificial'],
     sections: [
@@ -216,10 +216,12 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'plagio-e-inteligencia-artificial',
         title: 'Plágio e inteligência artificial',
         paragraphs: [
-          'Participei da Comissão de Integridade Acadêmica do Centro de Ciências Sociais Aplicadas da UFPB, com discussões sobre plágio e uso de inteligência artificial em atividades acadêmicas.',
+          'Participei como representante discente da Comissão de Integridade Acadêmica do Centro de Ciências Sociais Aplicadas da UFPB (CIAC/CCSA), com discussões sobre plágio e uso de inteligência artificial em atividades acadêmicas.',
         ],
       },
     ],
-    sources: [],
+    sources: [
+      { label: 'Política de Integridade Acadêmica e Científica da UFPB', href: 'https://www.ufpb.br/noticias/ufpb-publica-nova-politica-de-integridade-academica-e-cientifica-e-define-regras-para-uso-de-ia-em-trabalhos-academicos/' },
+    ],
   },
 ];
