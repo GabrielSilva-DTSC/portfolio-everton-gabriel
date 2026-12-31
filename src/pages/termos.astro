@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
 ---
-<BaseLayout title="Termos de uso — Everton Gabriel" description="Finalidade do portfólio, uso dos materiais, links externos e contato para correções.">
+<BaseLayout title={`Termos de uso — ${profile.name}`} description="Finalidade do portfólio, uso dos materiais, links externos e canal para correções.">
   <article>
     <header class="case-hero wrap">
       <div class="case-intro">
@@ -13,19 +14,21 @@ import { localPath } from '../utils/paths';
     <div class="case-body wrap">
       <section class="case-section">
         <h2>Sobre o portfólio</h2>
-        <p>Este site apresenta a formação, a trajetória e os projetos de Everton Gabriel. Os estudos de caso descrevem atividades e contribuições no contexto em que aconteceram.</p>
+        <p>{profile.name} é responsável pelo conteúdo deste portfólio. Aqui você encontra sua formação, trajetória e projetos. Os estudos de caso apresentam as atividades, as contribuições e as fontes disponíveis para cada trabalho. A navegação é pública e dispensa cadastro.</p>
       </section>
       <section class="case-section">
         <h2>Uso dos materiais</h2>
-        <p>Ao reutilizar textos, imagens, marcas ou outros materiais, observe os créditos, as licenças e as permissões aplicáveis. Consulte o titular dos direitos quando precisar de autorização.</p>
+        <p>Textos, fotografias, capturas de tela e marcas podem ter titulares e condições de uso diferentes. Para reutilizar um material, confira os créditos e a licença aplicável. Quando for necessária autorização, consulte o titular dos direitos.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm">Lei de Direitos Autorais</a></p>
       </section>
       <section class="case-section">
         <h2>Links externos</h2>
-        <p>Os responsáveis pelos sites, repositórios e perfis externos definem o conteúdo e as condições de uso desses destinos.</p>
+        <p>O portfólio aponta para repositórios, demonstrações, perfis e fontes de referência. Cada destino tem suas próprias regras e pode exigir autenticação. Consulte a fonte oficial para requisitos, prazos e outras informações que mudam com o tempo.</p>
       </section>
       <section class="case-section">
         <h2>Correções e privacidade</h2>
-        <p>Para pedir uma correção ou tratar de um material, use os canais na <a href={`${localPath()}#contato`}>seção de contato</a>. Para informações sobre dados pessoais, consulte o <a href={localPath('privacidade/')}>aviso de privacidade</a>.</p>
+        <p>Para pedir uma correção ou conversar sobre crédito ou uso de um material, indique a página e o item em questão pelos canais de contato. Solicitações sobre dados pessoais podem ser feitas pelo canal indicado no aviso de privacidade.</p>
+        <p><a href={`${localPath()}#contato`}>Canais de contato</a> · <a href={localPath('privacidade/')}>Aviso de privacidade</a></p>
       </section>
     </div>
   </article>

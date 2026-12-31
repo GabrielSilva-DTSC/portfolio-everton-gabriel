@@ -26,7 +26,7 @@ O build verifica os tipos, gera a imagem social tipográfica e produz o site est
 
 ## Arquitetura
 
-O Astro transforma componentes em HTML no build. O navegador recebe páginas prontas, CSS e um script pequeno para o menu e a indicação de seção ativa. Não há banco de dados, login, formulário, cookies ou analytics.
+O Astro gera HTML estático. O navegador recebe as páginas, as fontes locais e o JavaScript de interface. A navegação dispensa conta e o contato é feito por links. O código do portfólio não carrega analytics nem define cookies. Na hospedagem, o GitHub Pages registra endereços IP para segurança. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
 
 ```text
 src/data/portfolio.ts  → textos, contatos e informações dos projetos

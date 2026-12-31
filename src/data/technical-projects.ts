@@ -14,10 +14,11 @@ export const technicalProjects: Project[] = [
       tools: 'PostgreSQL, DBeaver e Supabase',
     },
     context: 'Projeto acadêmico de banco de dados',
-    presentation: 'Aplicação local com PostgreSQL',
+    presentation: 'Aplicação Streamlit com PostgreSQL',
     summary: 'Uma aplicação para consultar pedidos, itens e relacionamentos do comércio eletrônico e executar operações de cadastro com validação.',
     evidenceNote: 'O commit referenciado registra a implementação do aplicativo e da camada de banco. Os resultados de teste são da base local sintética descrita no guia do projeto.',
     links: [
+      { label: 'Demonstração no Streamlit', url: 'https://projeto-olist-sgbd.streamlit.app/' },
       { label: 'Repositório do Olist', url: olistRepository },
       { label: 'Guia e validação local', url: `${olistRepository}/blob/d9e518507280680c98b43740014c2c60a5969a50/docs/guia.md` },
       { label: 'Registro da contribuição', url: `${olistRepository}/commit/d6a2addf9667f408f9f3d8aa808684a992dc05e2` },
@@ -37,7 +38,7 @@ export const technicalProjects: Project[] = [
       },
       {
         title: 'Resultados e limites',
-        text: 'O guia documenta seis testes aprovados em um PostgreSQL local descartável, incluindo busca, agregações, reversão de transação, chaves e proteção contra alterações concorrentes. A entrega demonstra SQL, modelagem relacional e desenho de interfaces para dados. O guia delimita o uso ao ambiente local e descreve os requisitos adicionais para operar em ambiente compartilhado.',
+        text: 'O guia documenta seis testes aprovados em um PostgreSQL local descartável, incluindo busca, agregações, reversão de transação, chaves e proteção contra alterações concorrentes. A entrega demonstra SQL, modelagem relacional e desenho de interfaces para dados. O guia descreve o uso local da edição e os requisitos adicionais para habilitar escrita em ambiente compartilhado.',
       },
     ],
   },
@@ -56,6 +57,7 @@ export const technicalProjects: Project[] = [
     summary: 'O projeto explora menções a IDEs, sentimentos e padrões de conteúdo em comentários e trechos transcritos de vídeos. Minha contribuição foi tornar os agrupamentos exploráveis por meio de mapas.',
     evidenceNote: 'O pull request atribui a Everton os mapas e alterações documentadas nele. As métricas e o processamento das outras etapas descrevem entregas da equipe.',
     links: [
+      { label: 'Demonstração no Streamlit', url: 'https://qual-melhor-ide-para-os-devs.streamlit.app/' },
       { label: 'Repositório do projeto de PLN', url: mdneRepository },
       { label: 'Como executar o painel localmente', url: `${mdneRepository}#abrir-o-painel` },
       { label: 'Registro da contribuição nos mapas', url: `${mdneRepository}/pull/3` },

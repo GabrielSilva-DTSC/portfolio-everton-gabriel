@@ -66,7 +66,7 @@ export const projects: Project[] = [
     evidenceNote: 'As capturas mostram uma versão anterior do MVP. O repositório público reúne o código, a documentação e a descrição das fontes. Os editais oficiais da UFPB são a referência para requisitos e prazos.',
     summary: 'Um MVP de consulta de informações sobre assistência e permanência estudantil. Tecnologia a partir de uma questão próxima: o acesso à universidade também precisa de caminhos para continuar nela.',
     links: [
-      { label: 'Demonstração no Streamlit (requer login)', url: 'https://ciapemvp.streamlit.app/' },
+      { label: 'Demonstração no Streamlit', url: 'https://ciapemvp.streamlit.app/' },
       { label: 'Ver o repositório do CIAPE', url: 'https://github.com/GabrielSilva-DTSC/CIAPE' },
       { label: 'Ver o registro da contribuição', url: 'https://github.com/GabrielSilva-DTSC/CIAPE/commit/1c9b67af' },
     ],
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       { title: 'Para quem e para quê', text: 'O projeto busca ajudar estudantes a identificar oportunidades de apoio conforme suas necessidades e o campus onde pretendem estudar. A apresentação do MVP considera tanto quem vem de outro estado, sem rede de apoio local, quanto quem reside na Paraíba e precisa de suporte para transporte e alimentação.' },
       { title: 'O escopo publicado', text: 'A versão consultada reúne informações dos editais unificados de apoio e permanência estudantil da UFPB, referentes a 2025 e 2026. A interface apresenta quatro campi e organiza as modalidades em cinco categorias funcionais de auxílio. O contexto acadêmico é a disciplina de Análise de Dados, no curso de Ciência de Dados para Negócios.' },
       { title: 'Interface e fonte dos dados', text: 'O MVP foi desenvolvido em Streamlit. As capturas registram a interface de consulta e o repositório documenta a base e o painel. A fonte declarada para os auxílios são os editais da PRAPE/UFPB; os microdados do Censo da Educação Superior do INEP são usados no dimensionamento da expansão do projeto.' },
-      { title: 'Limites e próximos passos', text: 'A cobertura nacional é uma visão futura, não uma entrega concluída: o MVP começa pela UFPB. Consulte os editais oficiais para conferir os requisitos e prazos. O link da demonstração redireciona para a autenticação do Streamlit. O código e a documentação estão no repositório público.' },
+      { title: 'Limites e próximos passos', text: 'A cobertura nacional é uma visão futura, não uma entrega concluída: o MVP começa pela UFPB. Consulte os editais oficiais para conferir os requisitos e prazos. A demonstração está no Streamlit. O código e a documentação estão no repositório público.' },
     ],
   },
   {

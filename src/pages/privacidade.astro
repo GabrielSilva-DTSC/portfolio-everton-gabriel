@@ -1,31 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
 ---
-<BaseLayout title="Aviso de privacidade — Everton Gabriel" description="Como a hospedagem e os canais de contato do portfólio se relacionam com dados pessoais e como solicitar informações.">
+<BaseLayout title={`Aviso de privacidade — ${profile.name}`} description="Informações sobre hospedagem, contato, registros publicados e direitos sobre dados pessoais.">
   <article>
     <header class="case-hero wrap">
       <div class="case-intro">
         <h1>Aviso de privacidade</h1>
-        <p class="case-summary">Minuta para revisão. O aviso descreve as práticas verificadas nesta versão do portfólio de Everton Gabriel.</p>
+        <p class="case-summary">Minuta para revisão.</p>
       </div>
     </header>
     <div class="case-body wrap">
       <section class="case-section">
+        <h2>Quem responde pelo portfólio</h2>
+        <p>{profile.name} é responsável pelo conteúdo e pelo atendimento das solicitações recebidas pelo e-mail profissional do portfólio.</p>
+      </section>
+      <section class="case-section">
         <h2>Navegação e hospedagem</h2>
-        <p>O site é hospedado no GitHub Pages, que registra e armazena o endereço IP das visitas para segurança, conforme a <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">documentação de hospedagem</a>. Consulte também a <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>.</p>
-        <p>Esta versão do portfólio não integra medição de audiência nem usa cookies próprios de rastreamento.</p>
+        <p>O portfólio é um site estático. A navegação dispensa cadastro, e o contato é feito por links. O código do portfólio não define cookies nem coleta métricas de audiência.</p>
+        <p>Na hospedagem pública, o GitHub Pages registra e armazena o endereço IP das visitas para segurança. A declaração de privacidade do GitHub descreve o tratamento de dados da plataforma, incluindo critérios de retenção e transferências internacionais.</p>
+        <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Registro de IP no GitHub Pages</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaração de privacidade do GitHub</a></p>
       </section>
       <section class="case-section">
-        <h2>Contato e links externos</h2>
-        <p>O link de e-mail abre seu aplicativo de mensagens. Se você enviar uma mensagem, o endereço de retorno, o conteúdo e os anexos que incluir poderão ser usados para receber e responder seu contato.</p>
-        <p>Ao seguir links para perfis ou sites externos, consulte as informações de privacidade do destino. O prazo de guarda das mensagens e as condições de acesso à caixa de contato ainda estão em revisão.</p>
+        <h2>Contato e destinos externos</h2>
+        <p>O link de e-mail abre seu aplicativo para você escrever e enviar a mensagem. Quando você envia um e-mail a Everton, o endereço de retorno, a mensagem e os anexos que incluir chegam à caixa profissional para tratar do assunto ou responder à sua solicitação. A guarda e o descarte dessas mensagens são pontos em definição nesta minuta.</p>
+        <p>Links para perfis, projetos e demonstrações levam aos serviços correspondentes, que aplicam suas próprias práticas de tratamento. Consulte as informações de privacidade de cada destino ao acessá-lo.</p>
       </section>
       <section class="case-section">
-        <h2>Seus direitos e como entrar em contato</h2>
-        <p>Nos termos da LGPD, você pode solicitar confirmação do tratamento, acesso, correção e informações sobre compartilhamento. Também pode pedir anonimização, bloqueio, eliminação ou portabilidade nas hipóteses aplicáveis, bem como se opor a tratamento em desconformidade com a lei. Quando o tratamento se basear no seu consentimento, você pode revogá-lo e solicitar a eliminação dos dados, observadas as exceções legais.</p>
-        <p>Para pedir informações, fazer uma solicitação sobre um material publicado ou exercer seus direitos, utilize o e-mail indicado na <a href={`${localPath()}#contato`}>seção de contato do portfólio</a>. Se a solicitação não for resolvida, consulte o <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">canal de petição da ANPD</a>.</p>
-        <p><a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">Conhecer os direitos dos titulares na ANPD</a> · <a href={localPath('termos/')}>Consultar os termos de uso</a></p>
+        <h2>Pessoas nos registros do portfólio</h2>
+        <p>Páginas públicas de projetos e experiências podem exibir pessoas em fotos de grupo, mencionar participantes ou identificar autores em créditos. Esses registros documentam as atividades e atribuem os materiais às suas fontes. Para comunicar uma identificação incorreta ou solicitar revisão, correção ou remoção de um registro, indique a página e o material no e-mail de contato.</p>
+      </section>
+      <section class="case-section">
+        <h2>Seus direitos</h2>
+        <p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso ou correção dos seus dados e informações sobre compartilhamento. Conforme o caso, pode solicitar anonimização, bloqueio, eliminação ou portabilidade, opor-se a tratamento em desacordo com a lei ou revogar um consentimento que tenha dado.</p>
+        <p>Envie a solicitação para <a href={`mailto:${profile.email}`}>{profile.email}</a>. Inclua apenas o necessário para identificar o pedido. Para peticionar à ANPD sobre uma solicitação apresentada ao responsável pelo tratamento, consulte o procedimento oficial e guarde o registro do contato.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">Lei Geral de Proteção de Dados</a> · <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">Direitos dos titulares na ANPD</a> · <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">Petição de titular à ANPD</a></p>
+        <p><a href={localPath('termos/')}>Termos de uso</a></p>
       </section>
     </div>
   </article>
