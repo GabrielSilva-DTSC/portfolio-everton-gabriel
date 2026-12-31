@@ -4,13 +4,14 @@ import MediaFigure from '../../components/MediaFigure.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
 import ResearchFrames from '../../components/home/ResearchFrames.astro';
 import { projectCatalog } from '../../data/technical-projects';
+import { getProjectLinks } from '../../utils/project-links';
 import { localPath } from '../../utils/paths';
 export function getStaticPaths() {
   return projectCatalog.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
 const next = projectCatalog[(projectCatalog.findIndex(p => p.slug === project.slug) + 1) % projectCatalog.length];
-const links = project.links ?? [];
+const { actions, resources } = getProjectLinks(project);
 const isResearch = project.slug === 'iniciacao-cientifica';
 const title = isResearch ? 'Netflix e o diálogo com clientes nas redes sociais' : project.title;
 ---
@@ -24,7 +25,10 @@ const title = isResearch ? 'Netflix e o diálogo com clientes nas redes sociais'
           <h1>{title}</h1>
           <p class="case-subtitle">{project.subtitle}</p>
           <p class="case-summary">{project.summary}</p>
-          {links.length > 0 && <div class="case-links">{links.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}</div>}
+          {(actions.length > 0 || resources.length > 0) && <div class="case-links">
+            {actions.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}
+            {resources.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}
+          </div>}
         </div>
         {isResearch && <ResearchFrames />}
       </div>

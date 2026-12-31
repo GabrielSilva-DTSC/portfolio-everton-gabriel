@@ -1,10 +1,14 @@
 ---
 import { localPath } from '../../utils/paths';
 import { projectCatalog } from '../../data/technical-projects';
+import { getProjectLinks } from '../../utils/project-links';
 
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
-const featured = projectCatalog.filter(project => project.highlight);
+const featured = projectCatalog.filter(project => project.highlight).map(project => ({
+  project,
+  ...getProjectLinks(project),
+}));
 ---
 <section id="projetos" class:list={['featured-projects', { 'compact-projects': compact }]} aria-labelledby="projects-title" tabindex="-1">
   <div class="wrap">
@@ -13,7 +17,7 @@ const featured = projectCatalog.filter(project => project.highlight);
       <p>Assistência estudantil, comércio eletrônico e análise de textos e vídeos.</p>
     </div>
     <div class="featured-grid">
-      {featured.map((project) => (
+      {featured.map(({ project, actions, resources }) => (
         <article class="featured-card">
           <div class="project-info">
             <p class="eyebrow">{project.category}</p>
@@ -49,8 +53,9 @@ const featured = projectCatalog.filter(project => project.highlight);
             <div><dt>Tecnologias</dt><dd>{project.highlight?.tools}</dd></div>
             <div><dt>Minha contribuição</dt><dd>{project.role}</dd></div>
           </dl>}
-          {!compact && project.links && <div class="project-links">
-            {project.links.map(link => <a class="text-link" href={link.url} aria-label={`${link.label} · ${project.title}`}>{link.label} <span aria-hidden="true">↗</span></a>)}
+          {(actions.length > 0 || (!compact && resources.length > 0)) && <div class="project-links">
+            {actions.map(link => <a class="text-link" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}
+            {!compact && resources.map(link => <a class="text-link" href={link.url} aria-label={`${link.label} · ${project.title}`}>{link.label} <span aria-hidden="true">↗</span></a>)}
           </div>}
         </article>
       ))}
