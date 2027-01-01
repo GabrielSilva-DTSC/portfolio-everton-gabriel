@@ -1,0 +1,33 @@
+---
+import ExperienceList from '../../components/ExperienceList.astro';
+import { technicalExperiences } from '../../data/experiences';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localPath } from '../../utils/paths';
+---
+<BaseLayout title="Ensino médio técnico — Everton Gabriel" description="Formação técnica em Administração, participação no grêmio e iniciação científica durante o ensino médio em Cubatão.">
+  <article>
+    <header class="case-hero wrap">
+      <a class="text-link case-back" href={`${localPath()}#trajetoria`}>Voltar à trajetória</a>
+      <div class="case-intro">
+        <h1>Ensino médio técnico</h1>
+        <p class="case-summary">Na ETEC de Cubatão, estudei Administração e participei do grêmio estudantil. Também fiz iniciação científica em Comunicação na Universidade Católica de Santos.</p>
+      </div>
+    </header>
+    <div class="case-body wrap">
+      <section class="case-section">
+        <h2>Administração e análise de dados</h2>
+        <p>No TCC, minha equipe estudou o fluxo de caixa de uma ONG de Cubatão. Participei da pesquisa, da análise dos registros e da integração de planilhas e painéis de Power BI ao protótipo de prestação de contas.</p>
+        <p><a class="text-link" href={localPath('projetos/bi-para-ong/')}>Ler o estudo de caso do TCC</a></p>
+      </section>
+      <section class="case-section">
+        <h2>Iniciação científica em Comunicação</h2>
+        <p>No programa de educação científica da Unisantos, estudei como a Netflix se comunica com clientes nas mídias sociais.</p>
+        <p><a class="text-link" href={localPath('projetos/iniciacao-cientifica/')}>Ler sobre a pesquisa</a></p>
+      </section>
+    </div>
+    <section class="wrap stage-experiences" aria-labelledby="etec-experiences">
+      <h2 id="etec-experiences">Experiências na ETEC</h2>
+      <ExperienceList items={technicalExperiences} />
+    </section>
+  </article>
+</BaseLayout>

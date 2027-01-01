@@ -6,7 +6,15 @@ export const profile = {
   degree: 'Ciência de Dados para Negócios',
   university: 'UFPB',
   city: 'João Pessoa, PB',
-  description: 'Projetos de dados, pesquisa e comunicação de Everton Gabriel. Uma trajetória em Administração, Ciência de Dados e mobilização estudantil.',
+  description: 'Everton Gabriel, graduando em Ciência de Dados para Negócios na UFPB. Projetos de dados, pesquisa e experiências em Administração e representação estudantil.',
+  competencies: [
+    'Python e SQL',
+    'Banco de dados PostgreSQL e Supabase',
+    'Visualização com Power BI e Streamlit',
+    'Processamento de linguagem natural (PLN)',
+    'Pesquisa e análise de dados',
+    'Orquestração de agentes de IA com Orca',
+  ],
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/everton-gabriel-s-de-almeida-198320308/' },
     { label: 'GitHub', url: 'https://github.com/GabrielSilva-DTSC' },
@@ -14,15 +22,6 @@ export const profile = {
   ] as { label: string; url: string }[],
   email: 'everton.gabriel@academico.ufpb.br',
 };
-
-export const navigation = [
-  { id: 'inicio', label: 'Início' },
-  { id: 'trajetoria', label: 'Trajetória' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'comunidade', label: 'Comunidade' },
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'contato', label: 'Contato' },
-];
 
 // Endereços enviados por Everton; parâmetros de compartilhamento removidos.
 export const references = {
@@ -44,6 +43,8 @@ export type Project = {
   context: string;
   period?: string;
   presentation?: string;
+  highlight?: { problem: string; scope?: string };
+  technologies?: ProjectTechnology[];
   evidenceNote?: string;
   gallery?: MediaId[];
   summary: string;
@@ -51,21 +52,36 @@ export type Project = {
   sections: { title: string; text: string }[];
 };
 
+export type ProjectTechnology = { name: string; icon: string };
+
 export const projects: Project[] = [
   {
     slug: 'ciape', number: '01', title: 'CIAPE',
     subtitle: 'Informação para permanecer.', category: 'Dados · Permanência estudantil', theme: 'data',
-    role: 'Desenvolvimento do MVP', context: 'Análise de Dados · Ciência de Dados para Negócios · UFPB',
+    presentation: 'MVP acadêmico',
+    highlight: {
+      problem: 'Organizar informações dispersas sobre os auxílios da UFPB em uma consulta por campus e modalidade.',
+      scope: 'Editais de quatro campi da UFPB',
+    },
+    technologies: [
+      { name: 'Pandas', icon: 'pandas' },
+      { name: 'Streamlit', icon: 'streamlit' },
+    ],
+    role: 'Preparei a base de consulta a partir dos editais e desenvolvi o aplicativo.', context: 'Análise de Dados · Ciência de Dados para Negócios · UFPB',
     gallery: ['ciape-consulta', 'ciape-inicio'],
-    evidenceNote: 'O escopo descrito foi conferido na interface pública do CIAPE em 27 de setembro de 2026. Isso não equivale a uma auditoria da base de dados. O repositório e a documentação técnica serão acrescentados após a revisão dos materiais.',
+    evidenceNote: 'As capturas mostram uma versão anterior do MVP. O repositório público reúne o código, a documentação e a descrição das fontes. Os editais oficiais da UFPB são a referência para requisitos e prazos.',
     summary: 'Um MVP de consulta de informações sobre assistência e permanência estudantil. Tecnologia a partir de uma questão próxima: o acesso à universidade também precisa de caminhos para continuar nela.',
-    links: [{ label: 'Explorar o MVP no Streamlit', url: 'https://ciapemvp.streamlit.app/' }],
+    links: [
+      { label: 'Demonstração no Streamlit', url: 'https://ciapemvp.streamlit.app/' },
+      { label: 'Ver o repositório do CIAPE', url: 'https://github.com/GabrielSilva-DTSC/CIAPE' },
+      { label: 'Ver o registro da contribuição', url: 'https://github.com/GabrielSilva-DTSC/CIAPE/commit/1c9b67af' },
+    ],
     sections: [
       { title: 'O ponto de partida', text: 'O acesso a informações sobre assistência estudantil faz parte da experiência de permanência na universidade. O CIAPE parte desse tema para propor uma consulta orientada às necessidades dos estudantes.' },
       { title: 'Para quem e para quê', text: 'O projeto busca ajudar estudantes a identificar oportunidades de apoio conforme suas necessidades e o campus onde pretendem estudar. A apresentação do MVP considera tanto quem vem de outro estado, sem rede de apoio local, quanto quem reside na Paraíba e precisa de suporte para transporte e alimentação.' },
       { title: 'O escopo publicado', text: 'A versão consultada reúne informações dos editais unificados de apoio e permanência estudantil da UFPB, referentes a 2025 e 2026. A interface apresenta quatro campi e organiza as modalidades em cinco categorias funcionais de auxílio. O contexto acadêmico é a disciplina de Análise de Dados, no curso de Ciência de Dados para Negócios.' },
-      { title: 'Interface e fonte dos dados', text: 'O MVP é publicado no Streamlit. A interface apresenta áreas de consulta, dashboard e relatório, além de acesso à base em CSV. A fonte declarada para os auxílios são os editais da PRAPE/UFPB; os microdados do Censo da Educação Superior do INEP são usados no dimensionamento da expansão do projeto.' },
-      { title: 'Limites e próximos passos', text: 'A cobertura nacional é uma visão futura, não uma entrega concluída: o MVP começa pela UFPB. As informações do aplicativo não substituem os editais oficiais e seus prazos. A hospedagem gratuita pode colocar o aplicativo em repouso; nesse caso, o próprio Streamlit oferece a opção de reabri-lo.' },
+      { title: 'Interface e fonte dos dados', text: 'O MVP foi desenvolvido em Streamlit. As capturas registram a interface de consulta e o repositório documenta a base e o painel. A fonte declarada para os auxílios são os editais da PRAPE/UFPB; os microdados do Censo da Educação Superior do INEP são usados no dimensionamento da expansão do projeto.' },
+      { title: 'Limites e próximos passos', text: 'A cobertura nacional é uma visão futura, não uma entrega concluída: o MVP começa pela UFPB. Consulte os editais oficiais para conferir os requisitos e prazos. A demonstração está no Streamlit. O código e a documentação estão no repositório público.' },
     ],
   },
   {

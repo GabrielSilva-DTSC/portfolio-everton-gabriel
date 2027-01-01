@@ -6,7 +6,7 @@ As imagens devem preservar o contexto real e as características físicas das pe
 - Fotos de perfil: é permitido remover o fundo. Preservar a aparência da pessoa, seus traços, roupa, expressão e proporções. Conferir o resultado com o original antes de usar.
 - Prints: Everton autorizou recortar barras do celular, controles de aplicativos, abas do navegador e margens externas. O recorte deve preservar integralmente a foto ou o conteúdo selecionado, seus textos e créditos. Não remontar interfaces nem alterar valores exibidos.
 - Qualidade: otimizar formato, tamanho e carregamento para a web. Correções de imagem só quando necessárias e sem mudar seu conteúdo. Baixa resolução não autoriza inventar detalhes; não ampliar artificialmente os arquivos.
-- Apresentação: exibir as proporções originais, sem `object-fit: cover` nas fotos documentais. Incluir descrição acessível, legenda e origem. Datas do nome do arquivo indicam envio/captura, não necessariamente o evento.
+- Apresentação: exibir as proporções originais, sem `object-fit: cover` nas fotos documentais. Incluir descrição acessível e legenda. Preservar os créditos e links de fontes externas. Os registros do acervo de Everton ficam sem linha de crédito pessoal. Datas do nome do arquivo indicam envio/captura, não necessariamente o evento.
 - Preservação: guardar os originais e produzir derivados separados. Apenas as imagens selecionadas entram em `public/media/`. Remover metadados dos derivados.
 
 ## Aplicação técnica

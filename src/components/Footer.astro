@@ -5,5 +5,9 @@ import { localPath } from '../utils/paths';
 <footer class="site-footer wrap">
   <a class="wordmark" href={localPath()}>{profile.name}<span aria-hidden="true">.</span></a>
   <p>De Cubatão a João Pessoa.<br />Uma trajetória em construção.</p>
+  <nav aria-label="Termos e privacidade">
+    <a href={localPath('termos/')}>Termos de uso</a>
+    <a href={localPath('privacidade/')}>Privacidade</a>
+  </nav>
   <a class="back-top" href="#conteudo">Voltar ao topo <span aria-hidden="true">↑</span></a>
 </footer>

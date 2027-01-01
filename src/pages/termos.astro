@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/portfolio';
+import { localPath } from '../utils/paths';
+---
+<BaseLayout title={`Termos de uso — ${profile.name}`} description="Finalidade do portfólio, uso dos materiais, links externos e canal para correções.">
+  <article>
+    <header class="case-hero wrap">
+      <div class="case-intro">
+        <h1>Termos de uso</h1>
+        <p class="case-summary">Minuta para revisão.</p>
+      </div>
+    </header>
+    <div class="case-body wrap">
+      <section class="case-section">
+        <h2>Sobre o portfólio</h2>
+        <p>{profile.name} é responsável pelo conteúdo deste portfólio. Aqui você encontra sua formação, trajetória e projetos. Os estudos de caso apresentam as atividades, as contribuições e as fontes disponíveis para cada trabalho. A navegação é pública e dispensa cadastro.</p>
+      </section>
+      <section class="case-section">
+        <h2>Uso dos materiais</h2>
+        <p>Textos, fotografias, capturas de tela e marcas podem ter titulares e condições de uso diferentes. Para reutilizar um material, confira os créditos e a licença aplicável. Quando for necessária autorização, consulte o titular dos direitos.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm">Lei de Direitos Autorais</a></p>
+      </section>
+      <section class="case-section">
+        <h2>Links externos</h2>
+        <p>O portfólio aponta para repositórios, demonstrações, perfis e fontes de referência. Cada destino tem suas próprias regras e pode exigir autenticação. Consulte a fonte oficial para requisitos, prazos e outras informações que mudam com o tempo.</p>
+      </section>
+      <section class="case-section">
+        <h2>Correções e privacidade</h2>
+        <p>Para pedir uma correção ou conversar sobre crédito ou uso de um material, indique a página e o item em questão pelos canais de contato. Solicitações sobre dados pessoais podem ser feitas pelo canal indicado no aviso de privacidade.</p>
+        <p><a href={`${localPath()}#contato`}>Canais de contato</a> · <a href={localPath('privacidade/')}>Aviso de privacidade</a></p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

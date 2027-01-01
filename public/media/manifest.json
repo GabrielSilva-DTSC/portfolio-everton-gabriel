@@ -1,4 +1,17 @@
 {
+  "everton-aurora": {
+    "width": 1220,
+    "height": 1554,
+    "kind": "portrait",
+    "treatment": "background-removed",
+    "original": "media/retrato-aurora/everton-aurora-original.webp",
+    "src": "media/retrato-aurora/everton-aurora-1220.webp",
+    "variants": [
+      { "src": "media/retrato-aurora/everton-aurora-360.webp", "width": 360 },
+      { "src": "media/retrato-aurora/everton-aurora-720.webp", "width": 720 },
+      { "src": "media/retrato-aurora/everton-aurora-1220.webp", "width": 1220 }
+    ]
+  },
   "everton-perfil": {
     "width": 1170,
     "height": 1344,

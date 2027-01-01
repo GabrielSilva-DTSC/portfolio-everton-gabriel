@@ -1,0 +1,17 @@
+---
+import MediaFigure from '../MediaFigure.astro';
+import { profile } from '../../data/portfolio';
+import { localPath } from '../../utils/paths';
+---
+<section id="inicio" class="home-hero wrap" aria-labelledby="hero-title" tabindex="-1">
+  <div class="home-hero-copy">
+    <h1 id="hero-title">{profile.degree} na {profile.university}</h1>
+    <p class="home-hero-focus">Análise de dados para negócios e temas de interesse público</p>
+    <p class="home-hero-description">Sou técnico em Administração e graduando em {profile.degree} na Universidade Federal da Paraíba ({profile.university}).</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href={localPath('projetos/')}>Ver projetos <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href="#contato">Entrar em contato <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <MediaFigure id="everton-aurora" priority class="home-portrait" sizes="(max-width: 680px) min(74vw, 320px), (max-width: 1000px) 31vw, 365px" />
+</section>

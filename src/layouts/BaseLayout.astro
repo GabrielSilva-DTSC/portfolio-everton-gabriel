@@ -6,18 +6,23 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/portfolio';
 import { localPath } from '../utils/paths';
-interface Props { title?: string; description?: string; home?: boolean; }
-const { title = 'Everton Gabriel — Dados, pessoas e oportunidades', description = profile.description, home = false } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: 'research';
+  canonical?: boolean;
+}
+const { title = 'Everton Gabriel — Dados, pessoas e oportunidades', description = profile.description, theme, canonical: includeCanonical = true } = Astro.props;
+const canonical = includeCanonical && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const socialImage = Astro.site ? new URL(localPath('og/social.png'), Astro.site).href : undefined;
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="theme-color" content={theme === 'research' ? '#141414' : '#f8f4ea'} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={localPath('favicon.svg')} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -31,13 +36,13 @@ const socialImage = Astro.site ? new URL(localPath('og/social.png'), Astro.site)
       <meta property="og:image" content={socialImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Everton Gabriel. Dados, pessoas e oportunidades. De Cubatão a João Pessoa." />
+      <meta property="og:image:alt" content="Everton Gabriel. Portfólio de Ciência de Dados para Negócios." />
       <meta name="twitter:card" content="summary_large_image" />
     </>}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <Header home={home} />
+    <Header />
     <main id="conteudo" tabindex="-1"><slot /></main>
     <Footer />
   </body>

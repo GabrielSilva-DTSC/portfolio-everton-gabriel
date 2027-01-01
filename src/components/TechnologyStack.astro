@@ -1,0 +1,27 @@
+---
+import { localPath } from '../utils/paths';
+import type { ProjectTechnology } from '../data/portfolio';
+
+interface Props {
+  technologies: ProjectTechnology[];
+  label?: string;
+}
+
+const { technologies, label = 'Tecnologias usadas no projeto' } = Astro.props;
+---
+{technologies.length > 0 && (
+  <ul class="technology-stack" aria-label={label}>
+    {technologies.map(technology => (
+      <li class="technology-chip">
+        <img
+          src={localPath(`media/technology-icons/${technology.icon}.svg`)}
+          width="16"
+          height="16"
+          alt=""
+          decoding="async"
+        />
+        <span>{technology.name}</span>
+      </li>
+    ))}
+  </ul>
+)}

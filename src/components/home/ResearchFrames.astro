@@ -1,0 +1,55 @@
+<div class="research-frames" aria-hidden="true">
+  <div class="research-frames-strip">
+    <div class="research-frame research-frame-screen"><i></i><i></i><i></i></div>
+    <div class="research-frame research-frame-dialogue"><i></i><i></i><i></i></div>
+    <div class="research-frame research-frame-threads"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<style>
+  .research-frames {
+    --frame-red: #e50914;
+    padding: clamp(10px, 2vw, 30px) 0;
+    min-width: 0;
+  }
+  .research-frames-strip {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 1fr;
+    align-items: center;
+    gap: clamp(4px, 1.2vw, 16px);
+    border-block: 3px solid #77717a;
+    padding: clamp(8px, 1.4vw, 18px) clamp(4px, 1vw, 12px);
+    background: #101010;
+  }
+  .research-frame {
+    display: grid;
+    align-content: center;
+    gap: 9%;
+    aspect-ratio: 4 / 5;
+    padding: 13%;
+    border: 1px solid #77656f;
+    background: #222222;
+  }
+  .research-frame i { display: block; background: var(--frame-red); min-height: 4px; }
+  .research-frame-screen i:first-child {
+    justify-self: center;
+    width: 80%;
+    aspect-ratio: 4 / 3;
+    border: 2px solid var(--frame-red);
+    background: transparent;
+  }
+  .research-frame-screen i:nth-child(2) { width: 65%; }
+  .research-frame-screen i:last-child { width: 45%; }
+  .research-frame-dialogue { aspect-ratio: 1; background: #30191a; }
+  .research-frame-dialogue i { width: 70%; aspect-ratio: 4 / 1; border-radius: 7px 7px 7px 0; }
+  .research-frame-dialogue i:nth-child(2) {
+    justify-self: end;
+    width: 55%;
+    background: #eabcc0;
+    border-radius: 7px 7px 0 7px;
+  }
+  .research-frame-dialogue i:last-child { width: 50%; }
+  .research-frame-threads i { border-left: 3px solid var(--frame-red); padding: 8%; background: #53434f; }
+  .research-frame-threads i:nth-child(2) { margin-inline-start: 12%; }
+  .research-frame-threads i:last-child { margin-inline-start: 25%; }
+</style>

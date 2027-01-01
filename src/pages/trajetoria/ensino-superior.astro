@@ -1,0 +1,30 @@
+---
+import ExperienceList from '../../components/ExperienceList.astro';
+import { receptionExperience } from '../../data/experiences';
+import { careerExperiences } from '../../data/career';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localPath } from '../../utils/paths';
+---
+<BaseLayout title="Ensino superior — Everton Gabriel" description="Graduação em Ciência de Dados para Negócios na UFPB, projetos acadêmicos e representação estudantil.">
+  <article>
+    <header class="case-hero wrap">
+      <a class="text-link case-back" href={`${localPath()}#trajetoria`}>Voltar à trajetória</a>
+      <div class="case-intro">
+        <h1>Ensino superior</h1>
+        <p class="case-summary">Na UFPB, curso Ciência de Dados para Negócios. Desenvolvo projetos acadêmicos sobre problemas de negócios e de interesse público.</p>
+      </div>
+    </header>
+    <div class="case-body wrap">
+      <section class="case-section">
+        <h2>Dados para decisões</h2>
+        <p>No CIAPE, organizei informações de editais da UFPB e desenvolvi um MVP para consultar auxílios de permanência estudantil. Também implementei a interface Streamlit do projeto Olist e contribuí com os mapas de agrupamentos do projeto de processamento de linguagem natural na Web, feito em equipe.</p>
+        <p><a class="text-link" href={localPath('projetos/ciape/')}>Conhecer o CIAPE</a></p>
+        <p><a class="text-link" href={localPath('projetos/')}>Ver projetos e registros das contribuições</a></p>
+      </section>
+    </div>
+    <section class="wrap stage-experiences" aria-labelledby="ufpb-experiences">
+      <h2 id="ufpb-experiences">Experiências na UFPB</h2>
+      <ExperienceList items={[...careerExperiences, receptionExperience]} />
+    </section>
+  </article>
+</BaseLayout>
