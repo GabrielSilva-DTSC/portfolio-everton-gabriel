@@ -11,7 +11,7 @@ interface Props {
 const { id, records = [] } = Astro.props;
 const dates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' });
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const formatAmount = (cents: number | null) => cents === null ? 'Sem registro' : money.format(cents / 100);
+const formatAmount = (cents: number) => money.format(cents / 100);
 const day = 86_400_000;
 const byDate = new Map<number, LaunchRecord['amountCents']>();
 
@@ -27,7 +27,7 @@ for (const { date, amountCents } of records) {
 }
 
 const days = [...byDate.keys()].sort((a, b) => a - b);
-const rows: { iso: string; label: string; daily: number | null; total: number | null }[] = [];
+const rows: { iso: string; label: string; daily: number | null; total: number | null; gapLabel: string }[] = [];
 const firstDay = days[0];
 const lastDay = days.at(-1);
 let runningTotal = 0;
@@ -41,9 +41,11 @@ if (firstDay !== undefined && lastDay !== undefined) {
       label: dates.format(time),
       daily,
       total: daily === null ? null : runningTotal,
+      gapLabel: byDate.has(time) ? 'Em conciliação' : 'Sem registro',
     });
   }
 }
+const recordedDays = rows.filter(row => row.daily !== null).length;
 
 const modes = [
   { key: 'daily', label: 'Diário', caption: 'Valor lançado no dia' },
@@ -54,7 +56,8 @@ const modes = [
   <h3 id={`${id}-title`}>Valores lançados</h3>
   {rows.length ? (
     <>
-      <p class="chart-note">O acumulado soma os lançamentos registrados desde o início do período. Dias sem registro aparecem como lacunas.</p>
+      <p class="chart-note"><strong>{formatAmount(runningTotal)}</strong> em lançamentos exibidos, com valores para {recordedDays} dos {rows.length} dias do período.</p>
+      <p class="chart-note">O acumulado soma apenas os valores exibidos. O gráfico deixa em branco os dias sem registro ou em conciliação. A tabela distingue as duas situações.</p>
       <div class="chart-controls" data-chart-controls hidden>
         <fieldset>
           <legend>Exibição</legend>
@@ -77,6 +80,12 @@ const modes = [
         );
         const range = max - min;
         const baseline = range ? -min / range * 100 : 0;
+        const line = key === 'total' ? rows.map(({ total }, index) => {
+          if (total === null) return '';
+          const command = index === 0 || rows[index - 1].total === null ? 'M' : 'L';
+          const y = range ? (max - total) / range * 100 : 100;
+          return `${command}${index + .5},${y}`;
+        }).join(' ') : '';
         return (
           <div class="chart-visual" data-chart-series={key} hidden={key !== 'daily'} aria-hidden="true">
             <p>{caption} (R$)</p>
@@ -88,6 +97,9 @@ const modes = [
               </div>
               <div class="chart-rail" data-chart-rail>
                 <div class="chart-columns" style={`--days: ${rows.length}; --zero: ${baseline}%`}>
+                  {line && <svg class="chart-line" viewBox={`0 0 ${rows.length} 100`} preserveAspectRatio="none">
+                    <path d={line} vector-effect="non-scaling-stroke" />
+                  </svg>}
                   {rows.map(row => {
                     const value = row[key];
                     const fill = value === null || !range ? 0 : Math.abs(value) / range * 100;
@@ -97,7 +109,9 @@ const modes = [
                         <div class="chart-drawing">
                           {value === null
                             ? <span class="chart-gap">—</span>
-                            : <span class:list={['chart-bar', { 'chart-dot': value === 0 }]} style={`--start: ${start}%; --fill: ${fill}%`} />}
+                            : key === 'total'
+                              ? <span class="chart-point" style={`--point: ${range ? (value - min) / range * 100 : 0}%`} />
+                              : <span class:list={['chart-bar', { 'chart-dot': value === 0 }]} style={`--start: ${start}%; --fill: ${fill}%`} />}
                         </div>
                         <span class="chart-date">{row.label.slice(0, 5)}</span>
                       </div>
@@ -106,7 +120,7 @@ const modes = [
                 </div>
               </div>
             </div>
-            <p class="chart-key"><span>— Sem registro</span><span>● Zero lançado</span></p>
+            <p class="chart-key"><span>— Sem registro ou em conciliação</span><span>{key === 'daily' ? '● Zero lançado' : '● Valor acumulado'}</span></p>
           </div>
         );
       })}
@@ -119,8 +133,8 @@ const modes = [
             {rows.map(row => (
               <tr>
                 <th scope="row"><time datetime={row.iso}>{row.label}</time></th>
-                <td>{formatAmount(row.daily)}</td>
-                <td>{formatAmount(row.total)}</td>
+                <td>{row.daily === null ? row.gapLabel : formatAmount(row.daily)}</td>
+                <td>{row.total === null ? row.gapLabel : formatAmount(row.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -204,7 +218,7 @@ const modes = [
   .chart-min { grid-row: 2; }
   .chart-zero { position: absolute; inset: auto 0 var(--zero); }
   .chart-rail { overflow-x: auto; position: relative; padding-bottom: 4px; }
-  .chart-columns { display: grid; grid-template-columns: repeat(var(--days), minmax(2.25rem, 1fr)); min-width: max-content; }
+  .chart-columns { display: grid; grid-template-columns: repeat(var(--days), minmax(2.25rem, 1fr)); min-width: max-content; position: relative; }
   .chart-day { display: grid; grid-template-rows: var(--plot-height) auto; text-align: center; }
   .chart-day.is-selected { background: var(--eja-lime); }
   .chart-drawing { position: relative; border-inline-end: 1px solid #c4cad7; }
@@ -221,6 +235,27 @@ const modes = [
     min-height: 1px;
     background: var(--eja-pool);
     border: 1px solid var(--eja-violet);
+  }
+  .chart-line {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--plot-height);
+    color: var(--eja-violet);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .chart-line path { fill: none; stroke: currentColor; stroke-width: 2; }
+  .chart-point {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: var(--point);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--eja-violet);
+    transform: translate(-50%, 50%);
   }
   .chart-dot {
     left: calc(50% - 4px);

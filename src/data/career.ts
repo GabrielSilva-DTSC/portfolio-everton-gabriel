@@ -42,8 +42,30 @@ function careerPhoto(id: string, height: number, alt: string, caption: string, c
   };
 }
 
-// Entradas sem conciliação individual ficam fora do conjunto usado pelo gráfico.
-export const ejaLaunchRecords: readonly { date: string; amountCents: number | null }[] = [];
+// Valores lançados na aba de Everton. Dias em conciliação têm valor nulo.
+export const ejaLaunchRecords: readonly { date: string; amountCents: number | null }[] = [
+  { date: '2026-11-10', amountCents: 5000 },
+  { date: '2026-11-11', amountCents: 2400 },
+  { date: '2026-11-12', amountCents: 8000 },
+  { date: '2026-11-13', amountCents: 7750 },
+  { date: '2026-11-14', amountCents: 2000 },
+  { date: '2026-11-15', amountCents: 0 },
+  { date: '2026-11-16', amountCents: null },
+  { date: '2026-11-17', amountCents: null },
+  { date: '2026-11-18', amountCents: 8573 },
+  { date: '2026-11-19', amountCents: 6250 },
+  { date: '2026-11-20', amountCents: 2250 },
+  { date: '2026-11-21', amountCents: null },
+  { date: '2026-11-22', amountCents: 5250 },
+  { date: '2026-11-23', amountCents: null },
+  { date: '2026-11-24', amountCents: 2000 },
+  { date: '2026-11-25', amountCents: 5436 },
+  { date: '2026-11-26', amountCents: 5550 },
+  { date: '2026-11-27', amountCents: 9500 },
+  { date: '2026-11-28', amountCents: null },
+  { date: '2026-11-29', amountCents: 0 },
+  { date: '2026-12-01', amountCents: 12900 },
+];
 
 export const careerExperiences: readonly CareerExperience[] = [
   {
@@ -65,9 +87,10 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'desafio-dos-5-reais',
         title: 'Desafio dos R$ 5',
         paragraphs: [
-          'Meu grupo começou o desafio com capital inicial limitado. Acompanhei os lançamentos associados à minha participação.',
-          'Para apurar faturamento, lucro ou retorno sobre o investimento, é preciso identificar o que foi efetivamente vendido e recebido, o que foi compartilhado e quais custos cabem à minha participação.',
-          'A série diária e o acumulado ainda precisam de conciliação dos lançamentos individuais e compartilhados. É essa revisão que vai permitir distinguir um dia sem registro de um dia com valor zero.',
+          'O desafio começou com R$ 5 de capital para seis pessoas. Minha parte era R$ 5 ÷ 6, aproximadamente R$ 0,83. Esse valor era o capital de partida. O desafio durou cerca de três semanas.',
+          'A regra permitia vender produtos e vedava a prestação de serviços. Trabalhei com doces gourmet, rifas e brindes ligados aos doces.',
+          'O gráfico usa as datas e os valores da minha aba da planilha, de 10 de novembro a 1º de dezembro de 2026. Os dias com indícios de partilha, recebimento a confirmar ou divergência de valor ficam em conciliação até que seja possível identificar a parcela individual.',
+          'A planilha registra lançamentos. Para apurar faturamento, recebimentos confirmados ou lucro, seria necessário identificar o que foi vendido e recebido e quais custos correspondem à minha participação.',
         ],
       },
       {

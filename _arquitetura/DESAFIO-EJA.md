@@ -1,20 +1,26 @@
-# Desafio dos R$ 5 — conciliação e contrato do gráfico
+# Desafio dos R$ 5
 
-## Evidência individual disponível
+## Fonte e recorte
 
-A revisão local consultou a aba **Everton** da planilha fornecida pelo proprietário. Os valores da coluna de lançamentos foram comparados com o resumo e o acumulado em cache dessa mesma aba. As datas foram lidas do cache local das células. A revisão não abriu outras abas, nem copiou metas, observações textuais, transações ou dados de outras pessoas.
+Everton identificou e autorizou o uso exclusivo da aba **Everton** da planilha de desempenho do desafio. A leitura abriu apenas essa aba. A série usa as datas da coluna A e os valores registrados na coluna C, convertidos para centavos inteiros. A planilha original, as notas e os demais registros permanecem fora do Git.
 
-A aba contém 21 registros datados entre 10/11 e 01/12/2026, com um dia ausente no intervalo. A soma da coluna de valores coincide com o resumo e o acumulado final disponíveis. Essa checagem comprova consistência aritmética interna, sem determinar atribuição individual, natureza de receita, liquidação ou custos. A diferença de R$ 2,50 mencionada na triagem anterior não se reproduziu nesses três totais e precisa ser localizada caso se refira a um lançamento ou critério diferente.
+Entre 10/11 e 01/12/2026 há 22 dias no calendário e 21 linhas datadas na aba. O resumo e o acumulado final da própria aba conferem com a soma da coluna de lançamentos. A diferença de R$ 2,50 mencionada na triagem anterior não aparece entre esses totais. Essa conferência valida a soma dos registros, sem estabelecer liquidação, custos ou parcelas individuais de lançamentos com ressalva.
 
-Foram separados 11 lançamentos sem anotação como **candidatos** à conciliação. Ausência de anotação não prova propriedade individual. Dez lançamentos com anotação ficaram sem valores na folha de revisão, incluindo casos com indício de partilha ou recebimento a confirmar. O dia sem data ficou marcado como ausente. A saída provisória, fora do Git, contém somente data, referência de célula, estado e o valor candidato da própria aba quando passou pelo filtro, sem texto ou identificação de terceiros.
+A série do site soma **R$ 828,59** em **16 dias com valor**, incluindo os zeros explícitos de 15 e 29/11. Em 30/11 não há linha datada. Cinco datas ficam em conciliação:
 
-## Critério para liberar a série
+- **16 e 17/11** apresentam partilha com parcela individual ainda indeterminada.
+- **21/11** tem recebimento a confirmar.
+- **23/11** tem um valor adicional em anotação cuja relação com o número da coluna de lançamentos não está definida.
+- **28/11** tem uma ressalva que impede tratar o registro integral como valor individual inequívoco.
 
-- Everton confirma quais lançamentos são dele, quais estão liquidados, quais são compartilhados e a parcela individual verificável. A confirmação pode usar comprovantes próprios ou uma relação individual conciliada, **sem transferir materiais de outros participantes**.
-- Registrar separadamente valores lançados e, apenas se houver fonte adequada, faturamento, recebimentos e custos. Prejuízo, lucro e ROI exigem dados com definições compatíveis. A parcela de capital relatada não é automaticamente a base do ROI.
-- Produzir uma linha por data `AAAA-MM-DD` com `amountCents` inteiro assinado, em centavos de real. O valor `0` representa zero confirmado. Uma lacuna de cobertura é `null` ou uma data faltante. Em dias com conciliação parcial, marcar a lacuna e explicitar se o acumulado seguinte cobre apenas dias conciliados. Não gerar acumulado de representatividade total quando houver lacunas materiais.
-- Usar apenas a versão conciliada e autorizada em `ejaLaunchRecords`. O conjunto da versão atual permanece vazio. A página pode apresentar o texto do case, o método e o motivo da série indisponível.
+Os valores em conciliação ficam fora da soma exibida. O valor da série descreve lançamentos registrados. Apurar faturamento, recebimentos, custos, lucro ou ROI exige informações adicionais sobre natureza, liquidação e atribuição.
 
-## Gráfico
+## Contexto relatado por Everton
 
-Reutilizar `src/components/home/EjaLaunchChart.astro` na página EJA com um `id` único e os dados de `ejaLaunchRecords`. O componente usa controles nativos de modo e data, distingue zero e lacuna visualmente e em texto, exibe o resultado em uma saída e oferece tabela com legenda, cabeçalhos e datas sem depender de JavaScript. Com série vazia, renderiza a mensagem de indisponibilidade. Usar o nome **valores lançados** até existir uma série com outra definição aprovada.
+O capital inicial foi de R$ 5 para seis pessoas. A parte de Everton é a fração exata R$ 5/6, exibida como aproximadamente R$ 0,83. O desafio durou cerca de três semanas. A regra permitia vender produtos e vedava serviços. Everton relata ter trabalhado com doces gourmet, rifas e brindes ligados aos doces. O período documentado para os lançamentos não fixa o início oficial ou o prazo final.
+
+## Gráfico e meta
+
+O gráfico usa `EjaLaunchChart`. O modo Diário exibe os valores lançados em barras. O modo Acumulado usa uma linha com pontos e interrompe o traçado nas lacunas. O acumulado retoma a soma dos valores exibidos a partir do próximo dia com registro. A tabela diferencia zero explícito, dia sem registro e dia em conciliação e funciona sem JavaScript. `ejaLaunchRecords` guarda somente data e valor inteiro em centavos, com `null` reservado para dias em conciliação.
+
+A meta exibida na aba depende de uma referência de equipe. Ainda não há meta individual e datas oficiais confirmadas para a curva de referência. Quando Everton fornecer esses dados, usar a meta individual diretamente, no mesmo eixo temporal do desempenho. Se houver somente meta final, identificar a linha como trajetória linear de referência. Manter metas e números coletivos fora do case.
