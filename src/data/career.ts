@@ -42,7 +42,7 @@ function careerPhoto(id: string, height: number, alt: string, caption: string, c
   };
 }
 
-// Valores lançados na aba de Everton. Dias em conciliação têm valor nulo.
+// Datas e valores registrados na aba de Everton, em centavos.
 export const ejaLaunchRecords: readonly { date: string; amountCents: number | null }[] = [
   { date: '2026-11-10', amountCents: 5000 },
   { date: '2026-11-11', amountCents: 2400 },
@@ -50,19 +50,19 @@ export const ejaLaunchRecords: readonly { date: string; amountCents: number | nu
   { date: '2026-11-13', amountCents: 7750 },
   { date: '2026-11-14', amountCents: 2000 },
   { date: '2026-11-15', amountCents: 0 },
-  { date: '2026-11-16', amountCents: null },
-  { date: '2026-11-17', amountCents: null },
+  { date: '2026-11-16', amountCents: 4515 },
+  { date: '2026-11-17', amountCents: 10250 },
   { date: '2026-11-18', amountCents: 8573 },
   { date: '2026-11-19', amountCents: 6250 },
   { date: '2026-11-20', amountCents: 2250 },
-  { date: '2026-11-21', amountCents: null },
+  { date: '2026-11-21', amountCents: 0 },
   { date: '2026-11-22', amountCents: 5250 },
-  { date: '2026-11-23', amountCents: null },
+  { date: '2026-11-23', amountCents: 13300 },
   { date: '2026-11-24', amountCents: 2000 },
   { date: '2026-11-25', amountCents: 5436 },
   { date: '2026-11-26', amountCents: 5550 },
   { date: '2026-11-27', amountCents: 9500 },
-  { date: '2026-11-28', amountCents: null },
+  { date: '2026-11-28', amountCents: 1500 },
   { date: '2026-11-29', amountCents: 0 },
   { date: '2026-12-01', amountCents: 12900 },
 ];
@@ -89,8 +89,8 @@ export const careerExperiences: readonly CareerExperience[] = [
         paragraphs: [
           'O desafio começou com R$ 5 de capital para seis pessoas. Minha parte era R$ 5 ÷ 6, aproximadamente R$ 0,83. Esse valor era o capital de partida. O desafio durou cerca de três semanas.',
           'A regra permitia vender produtos e vedava a prestação de serviços. Trabalhei com doces gourmet, rifas e brindes ligados aos doces.',
-          'O gráfico usa as datas e os valores da minha aba da planilha, de 10 de novembro a 1º de dezembro de 2026. Os dias com indícios de partilha, recebimento a confirmar ou divergência de valor ficam em conciliação até que seja possível identificar a parcela individual.',
-          'A planilha registra lançamentos. Para apurar faturamento, recebimentos confirmados ou lucro, seria necessário identificar o que foi vendido e recebido e quais custos correspondem à minha participação.',
+          'O gráfico usa as datas e os valores registrados na minha aba da planilha, de 10 de novembro a 1º de dezembro de 2026. A soma usa apenas a coluna de lançamentos. Promessas mencionadas nas observações ficam fora dos valores exibidos.',
+          'A confirmação do que foi recebido, da parcela individual dos valores compartilhados e dos custos é necessária para apurar receita recebida e lucro.',
         ],
       },
       {

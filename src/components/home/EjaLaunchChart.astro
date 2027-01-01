@@ -56,8 +56,8 @@ const modes = [
   <h3 id={`${id}-title`}>Valores lançados</h3>
   {rows.length ? (
     <>
-      <p class="chart-note"><strong>{formatAmount(runningTotal)}</strong> em lançamentos exibidos, com valores para {recordedDays} dos {rows.length} dias do período.</p>
-      <p class="chart-note">O acumulado soma apenas os valores exibidos. O gráfico deixa em branco os dias sem registro ou em conciliação. A tabela distingue as duas situações.</p>
+      <p class="chart-note"><strong>{formatAmount(runningTotal)}</strong> em lançamentos registrados, com valores para {recordedDays} dos {rows.length} dias do período.</p>
+      <p class="chart-note">O acumulado soma os valores da aba. Uma lacuna indica que não há valor exibido naquele dia. Um marcador em zero no modo diário indica um zero registrado.</p>
       <div class="chart-controls" data-chart-controls hidden>
         <fieldset>
           <legend>Exibição</legend>
@@ -120,7 +120,7 @@ const modes = [
                 </div>
               </div>
             </div>
-            <p class="chart-key"><span>— Sem registro ou em conciliação</span><span>{key === 'daily' ? '● Zero lançado' : '● Valor acumulado'}</span></p>
+            <p class="chart-key"><span>— Lacuna</span><span>{key === 'daily' ? '● Zero registrado' : '● Valor registrado acumulado'}</span></p>
           </div>
         );
       })}

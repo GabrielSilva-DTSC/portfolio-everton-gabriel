@@ -20,9 +20,9 @@ test('tabela da EJA preserva datas, valores, zeros e lacunas sem JavaScript', as
       Array.from(row.querySelectorAll('td'), cell => cell.textContent?.trim() ?? ''),
     ));
     const dailyAmounts = amounts.map(([daily]) => daily);
-    expect(dailyAmounts.filter(value => value === 'Em conciliação')).toHaveLength(5);
+    expect(dailyAmounts.every(value => value.startsWith('R$') || value === 'Sem registro')).toBe(true);
     expect(dailyAmounts.filter(value => value === 'Sem registro')).toHaveLength(1);
-    expect(dailyAmounts.filter(value => /^R\$\s*0,00$/.test(value))).toHaveLength(2);
+    expect(dates.filter((_, index) => /^R\$\s*0,00$/.test(dailyAmounts[index]))).toEqual(['2026-11-15', '2026-11-21', '2026-11-29']);
     const cents = (value: string) => Number(value.replace(/[^\d]/g, ''));
     let sum = 0;
     for (const [daily, total] of amounts) {
@@ -33,8 +33,8 @@ test('tabela da EJA preserva datas, valores, zeros e lacunas sem JavaScript', as
       sum += cents(daily);
       expect(cents(total)).toBe(sum);
     }
-    expect(sum).toBe(82859);
-    await expect(chart.getByText(/828,59/).first()).toBeVisible();
+    expect(sum).toBe(112424);
+    await expect(chart.getByText(/1\.124,24/).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally {
     await context.close();
@@ -56,14 +56,14 @@ test('gráfico da EJA alterna por teclado e mantém a data selecionada', async (
   await expect(chart.locator('[data-chart-series="daily"]')).toBeHidden();
   const accumulated = chart.locator('[data-chart-series="total"]');
   await expect(accumulated).toBeVisible();
-  await expect(accumulated.locator('.chart-point')).toHaveCount(16);
+  await expect(accumulated.locator('.chart-point')).toHaveCount(21);
   const curve = await accumulated.locator('.chart-line path').getAttribute('d');
-  expect(curve?.match(/M/g)).toHaveLength(6);
-  expect(curve?.match(/L/g)).toHaveLength(10);
+  expect(curve?.match(/M/g)).toHaveLength(2);
+  expect(curve?.match(/L/g)).toHaveLength(19);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await expect(output).toHaveText(/01\/12\/2026.*Acumulado.*828,59/);
+  await expect(output).toHaveText(/01\/12\/2026.*Acumulado.*1\.124,24/);
   await date.press('ArrowUp');
   await expect(output).toHaveText(/30\/11\/2026.*Sem registro/);
   await date.selectOption('2026-11-16');
-  await expect(output).toHaveText(/16\/11\/2026.*Em conciliação/);
+  await expect(output).toHaveText(/16\/11\/2026.*Acumulado.*R\$/);
 });
