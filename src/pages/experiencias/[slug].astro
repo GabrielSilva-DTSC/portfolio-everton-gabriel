@@ -4,7 +4,7 @@ import EjaLaunchChart from '../../components/home/EjaLaunchChart.astro';
 import MediaFigure from '../../components/MediaFigure.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
 import { technicalExperiences, receptionExperience, type Experience } from '../../data/experiences';
-import { careerExperiences, ejaLaunchRecords, type CareerExperience } from '../../data/career';
+import { careerExperiences, ejaDailyGoalCents, ejaLaunchRecords, type CareerExperience } from '../../data/career';
 import { localPath } from '../../utils/paths';
 
 export function getStaticPaths() {
@@ -59,7 +59,7 @@ const photoSrcset = photo?.variants.map(variant => `${localPath(variant.src)} ${
       </section>)}
       {item.slug === 'eja-consultoria' && <section class="case-section">
         <h2>Lançamentos</h2>
-        <div class="experience-chart"><EjaLaunchChart id="eja-lancamentos" records={ejaLaunchRecords} /></div>
+        <div class="experience-chart"><EjaLaunchChart id="eja-lancamentos" records={ejaLaunchRecords} dailyGoalCents={ejaDailyGoalCents} /></div>
       </section>}
       {!!item.sources.length && <section class="case-section">
         <h2>Fontes</h2>

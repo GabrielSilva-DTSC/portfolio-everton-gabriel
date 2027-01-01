@@ -2,7 +2,7 @@
 
 ## Fonte e recorte
 
-Everton identificou e autorizou o uso exclusivo da aba **Everton** da planilha de desempenho do desafio. A leitura abriu apenas essa aba. A série usa as datas da coluna A e os valores registrados na coluna C, convertidos para centavos inteiros. A planilha original, as notas e os demais registros permanecem fora do Git.
+Everton identificou e autorizou os dados da própria aba da planilha de desempenho do desafio. A versão integrada enviada por ele confirma os 21 pares de data e valor da fonte anterior. As colunas A e C da aba **Everton** fornecem as datas e os lançamentos. As colunas D e H fornecem a meta diária individual e o respectivo acumulado. O site usa valores inteiros em centavos.
 
 Entre 10/11 e 01/12/2026 há 22 dias no calendário e 21 linhas datadas na aba. A soma da coluna C é **R$ 1.124,24** e coincide com o resumo da aba e seu acumulado final. A diferença de R$ 2,50 mencionada na triagem anterior não aparece entre esses totais. A série preserva os zeros registrados em 15, 21 e 29/11. Em 30/11 não há lançamento.
 
@@ -21,6 +21,8 @@ O capital inicial foi de R$ 5 para seis pessoas. A parte de Everton é a fraçã
 
 ## Gráfico e meta
 
-O gráfico usa `EjaLaunchChart`. O modo Diário exibe os valores registrados em barras. O modo Acumulado usa uma linha com pontos e interrompe o traçado em 30/11, retomando no próximo dia com registro. A tabela diferencia zero explícito de dia sem registro e funciona sem JavaScript. `ejaLaunchRecords` guarda somente data e valor inteiro em centavos.
+O gráfico usa `EjaLaunchChart`. O modo inicial Acumulado compara duas linhas na mesma escala em reais. O modo Diário exibe os lançamentos em barras. A tabela diferencia zero explícito de dia sem registro e funciona sem JavaScript.
 
-A meta exibida na aba depende de uma referência de equipe. Ainda não há meta individual e datas oficiais confirmadas para a curva de referência. Quando Everton fornecer esses dados, usar a meta individual diretamente, no mesmo eixo temporal do desempenho. Se houver somente meta final, identificar a linha como trajetória linear de referência. Manter metas e números coletivos fora do case.
+Na aba Everton, `D13:D33` aplica **R$ 50,00 de meta individual** a cada uma das 21 linhas. `C6 = SUM(D13:D33)` registra o total de **R$ 1.050,00**. A coluna H acumula a meta nas linhas com valor numérico na coluna C, inclusive zero. Na primeira linha, a fórmula é `IF(ISNUMBER(C13),SUM($D$13:D13),"")`. O último ponto da meta está em H33.
+
+O período da planilha vai de **10/11 a 01/12/2026**. As duas linhas deixam 30/11 em branco, pois essa data está no calendário sem linha individual. A meta acumula R$ 1.000,00 em 29/11 e R$ 1.050,00 em 01/12. O desempenho registrado nas mesmas datas é de R$ 995,24 e R$ 1.124,24. A documentação usa “período da planilha” para identificar o intervalo.

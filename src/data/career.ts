@@ -42,6 +42,9 @@ function careerPhoto(id: string, height: number, alt: string, caption: string, c
   };
 }
 
+// A coluna de meta diária da aba de Everton usa o mesmo parâmetro nas 21 linhas.
+export const ejaDailyGoalCents = 5000;
+
 // Datas e valores registrados na aba de Everton, em centavos.
 export const ejaLaunchRecords: readonly { date: string; amountCents: number | null }[] = [
   { date: '2026-11-10', amountCents: 5000 },

@@ -6,15 +6,19 @@ interface LaunchRecord {
 interface Props {
   id: string;
   records?: readonly LaunchRecord[];
+  dailyGoalCents: number;
 }
 
-const { id, records = [] } = Astro.props;
+const { id, records = [], dailyGoalCents } = Astro.props;
 const dates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' });
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const formatAmount = (cents: number) => money.format(cents / 100);
 const day = 86_400_000;
 const byDate = new Map<number, LaunchRecord['amountCents']>();
 
+if (!Number.isSafeInteger(dailyGoalCents) || dailyGoalCents < 0) {
+  throw new Error('A meta diária deve ser um valor em centavos.');
+}
 for (const { date, amountCents } of records) {
   const time = Date.parse(date);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
@@ -27,20 +31,26 @@ for (const { date, amountCents } of records) {
 }
 
 const days = [...byDate.keys()].sort((a, b) => a - b);
-const rows: { iso: string; label: string; daily: number | null; total: number | null; gapLabel: string }[] = [];
+const rows: { iso: string; label: string; daily: number | null; total: number | null; goal: number | null; gapLabel: string }[] = [];
 const firstDay = days[0];
 const lastDay = days.at(-1);
 let runningTotal = 0;
+let runningGoal = 0;
 if (firstDay !== undefined && lastDay !== undefined) {
   for (let time = firstDay; time <= lastDay; time += day) {
     const daily = byDate.get(time) ?? null;
     runningTotal += daily ?? 0;
-    if (!Number.isSafeInteger(runningTotal)) throw new Error('Acumulado fora do intervalo inteiro seguro.');
+    // A planilha acumula a meta nas linhas com valor numérico, inclusive zero.
+    if (daily !== null) runningGoal += dailyGoalCents;
+    if (!Number.isSafeInteger(runningTotal) || !Number.isSafeInteger(runningGoal)) {
+      throw new Error('Acumulado fora do intervalo inteiro seguro.');
+    }
     rows.push({
       iso: new Date(time).toISOString().slice(0, 10),
       label: dates.format(time),
       daily,
       total: daily === null ? null : runningTotal,
+      goal: daily === null ? null : runningGoal,
       gapLabel: byDate.has(time) ? 'Em conciliação' : 'Sem registro',
     });
   }
@@ -49,20 +59,30 @@ const recordedDays = rows.filter(row => row.daily !== null).length;
 
 const modes = [
   { key: 'daily', label: 'Diário', caption: 'Valor lançado no dia' },
-  { key: 'total', label: 'Acumulado', caption: 'Valor acumulado até o dia' },
+  { key: 'total', label: 'Acumulado', caption: 'Lançamentos e meta individual acumulados' },
 ] as const;
+
+function linePath(key: 'total' | 'goal', max: number, range: number) {
+  return rows.map((row, index) => {
+    const value = row[key];
+    if (value === null) return '';
+    const command = index === 0 || rows[index - 1][key] === null ? 'M' : 'L';
+    const y = range ? (max - value) / range * 100 : 100;
+    return `${command}${index + .5},${y}`;
+  }).join(' ');
+}
 ---
 <section class="eja-launch" data-eja-chart aria-labelledby={`${id}-title`}>
   <h3 id={`${id}-title`}>Valores lançados</h3>
   {rows.length ? (
     <>
-      <p class="chart-note"><strong>{formatAmount(runningTotal)}</strong> em lançamentos registrados, com valores para {recordedDays} dos {rows.length} dias do período.</p>
-      <p class="chart-note">O acumulado soma os valores da aba. Uma lacuna indica que não há valor exibido naquele dia. Um marcador em zero no modo diário indica um zero registrado.</p>
+      <p class="chart-note"><strong>{formatAmount(runningTotal)}</strong> em lançamentos registrados e <strong>{formatAmount(runningGoal)}</strong> de meta individual no período da planilha.</p>
+      <p class="chart-note">A planilha aplica {formatAmount(dailyGoalCents)} de meta a cada um dos {recordedDays} dias com lançamento, incluindo os zeros registrados. As duas curvas têm uma lacuna no dia sem lançamento.</p>
       <div class="chart-controls" data-chart-controls hidden>
         <fieldset>
           <legend>Exibição</legend>
           {modes.map(({ key, label }) => (
-            <label class="chart-mode"><input type="radio" name={`${id}-view`} value={key} data-chart-mode checked={key === 'daily'} /> {label}</label>
+            <label class="chart-mode"><input type="radio" name={`${id}-view`} value={key} data-chart-mode checked={key === 'total'} /> {label}</label>
           ))}
         </fieldset>
         <label class="date-control" for={`${id}-date`}>
@@ -74,20 +94,18 @@ const modes = [
       </div>
       <output class="selected-amount" for={`${id}-date`} data-chart-output hidden></output>
       {modes.map(({ key, caption }) => {
+        const accumulated = key === 'total';
         const [min, max] = rows.reduce(
-          ([low, high], row) => [Math.min(low, row[key] ?? 0), Math.max(high, row[key] ?? 0)],
+          ([low, high], row) => [
+            Math.min(low, row[key] ?? 0),
+            Math.max(high, row[key] ?? 0, accumulated ? row.goal ?? 0 : 0),
+          ],
           [0, 0],
         );
         const range = max - min;
         const baseline = range ? -min / range * 100 : 0;
-        const line = key === 'total' ? rows.map(({ total }, index) => {
-          if (total === null) return '';
-          const command = index === 0 || rows[index - 1].total === null ? 'M' : 'L';
-          const y = range ? (max - total) / range * 100 : 100;
-          return `${command}${index + .5},${y}`;
-        }).join(' ') : '';
         return (
-          <div class="chart-visual" data-chart-series={key} hidden={key !== 'daily'} aria-hidden="true">
+          <div class="chart-visual" data-chart-series={key} hidden={!accumulated} aria-hidden="true">
             <p>{caption} (R$)</p>
             <div class="chart-layout">
               <div class="chart-axis">
@@ -97,8 +115,9 @@ const modes = [
               </div>
               <div class="chart-rail" data-chart-rail>
                 <div class="chart-columns" style={`--days: ${rows.length}; --zero: ${baseline}%`}>
-                  {line && <svg class="chart-line" viewBox={`0 0 ${rows.length} 100`} preserveAspectRatio="none">
-                    <path d={line} vector-effect="non-scaling-stroke" />
+                  {accumulated && <svg class="chart-line" viewBox={`0 0 ${rows.length} 100`} preserveAspectRatio="none">
+                    <path class="chart-goal-line" d={linePath('goal', max, range)} vector-effect="non-scaling-stroke" />
+                    <path class="chart-launch-line" d={linePath('total', max, range)} vector-effect="non-scaling-stroke" />
                   </svg>}
                   {rows.map(row => {
                     const value = row[key];
@@ -109,9 +128,10 @@ const modes = [
                         <div class="chart-drawing">
                           {value === null
                             ? <span class="chart-gap">—</span>
-                            : key === 'total'
+                            : accumulated
                               ? <span class="chart-point" style={`--point: ${range ? (value - min) / range * 100 : 0}%`} />
                               : <span class:list={['chart-bar', { 'chart-dot': value === 0 }]} style={`--start: ${start}%; --fill: ${fill}%`} />}
+                          {accumulated && row.goal !== null && <span class="chart-goal-point" style={`--point: ${range ? (row.goal - min) / range * 100 : 0}%`} />}
                         </div>
                         <span class="chart-date">{row.label.slice(0, 5)}</span>
                       </div>
@@ -120,21 +140,28 @@ const modes = [
                 </div>
               </div>
             </div>
-            <p class="chart-key"><span>— Lacuna</span><span>{key === 'daily' ? '● Zero registrado' : '● Valor registrado acumulado'}</span></p>
+            <p class="chart-key">
+              <span>— Lacuna</span>
+              {accumulated ? <>
+                <span><i class="chart-key-launch"></i> Lançamentos acumulados</span>
+                <span><i class="chart-key-goal"></i> Meta individual acumulada</span>
+              </> : <span>● Zero registrado</span>}
+            </p>
           </div>
         );
       })}
       <details class="chart-table">
         <summary>Ver tabela de valores</summary>
         <table>
-          <caption>Valores lançados por dia, em reais</caption>
-          <thead><tr><th scope="col">Data</th><th scope="col">Diário</th><th scope="col">Acumulado</th></tr></thead>
+          <caption>Lançamentos e meta individual, em reais</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Lançamento diário</th><th scope="col">Lançamentos acumulados</th><th scope="col">Meta acumulada</th></tr></thead>
           <tbody>
             {rows.map(row => (
               <tr>
                 <th scope="row"><time datetime={row.iso}>{row.label}</time></th>
                 <td>{row.daily === null ? row.gapLabel : formatAmount(row.daily)}</td>
                 <td>{row.total === null ? row.gapLabel : formatAmount(row.total)}</td>
+                <td>{row.goal === null ? row.gapLabel : formatAmount(row.goal)}</td>
               </tr>
             ))}
           </tbody>
@@ -161,7 +188,10 @@ const modes = [
       const row = tableRows[date.selectedIndex];
       const label = row?.cells[0]?.textContent;
       const value = row?.cells[accumulated ? 2 : 1]?.textContent;
-      output.value = `${label} · ${accumulated ? 'Acumulado' : 'Diário'} · ${value}`;
+      const goal = row?.cells[3]?.textContent;
+      output.value = accumulated
+        ? `${label} · Lançamentos acumulados: ${value} · Meta individual acumulada: ${goal}`
+        : `${label} · Diário · ${value}`;
       for (const panel of series) {
         panel.hidden = panel.dataset.chartSeries !== mode;
         const selected = panel.querySelector<HTMLElement>(`[data-chart-day="${date.value}"]`);
@@ -186,6 +216,7 @@ const modes = [
     --eja-navy: #0b1e3e;
     --eja-pool: #7392ff;
     --eja-violet: #643f92;
+    --eja-goal: #146653;
     --eja-lime: #d0e075;
     --eja-surface: #eeeff3;
     min-width: 0;
@@ -246,7 +277,8 @@ const modes = [
     pointer-events: none;
   }
   .chart-line path { fill: none; stroke: currentColor; stroke-width: 2; }
-  .chart-point {
+  .chart-line .chart-goal-line { stroke: var(--eja-goal); stroke-dasharray: 5 4; }
+  .chart-point, .chart-goal-point {
     position: absolute;
     z-index: 2;
     left: 50%;
@@ -256,6 +288,13 @@ const modes = [
     border-radius: 50%;
     background: var(--eja-violet);
     transform: translate(-50%, 50%);
+  }
+  .chart-goal-point {
+    width: 7px;
+    height: 7px;
+    border-radius: 0;
+    background: var(--eja-goal);
+    transform: translate(-50%, 50%) rotate(45deg);
   }
   .chart-dot {
     left: calc(50% - 4px);
@@ -269,6 +308,8 @@ const modes = [
   .chart-gap { position: absolute; top: 45%; left: 50%; transform: translateX(-50%); font-weight: 750; }
   .chart-date { padding: 4px 2px 1px; font-size: .69rem; white-space: nowrap; }
   .chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+  .chart-key i { display: inline-block; width: 18px; border-top: 2px solid var(--eja-violet); vertical-align: middle; }
+  .chart-key .chart-key-goal { border-top: 2px dashed var(--eja-goal); }
   .chart-table { margin-top: 12px; border-top: 1px solid var(--eja-violet); }
   .chart-table summary { min-height: 44px; padding-block: 10px; font-weight: 750; }
   .chart-table[open] summary { margin-bottom: 8px; }
