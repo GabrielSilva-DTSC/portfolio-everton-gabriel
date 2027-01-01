@@ -24,6 +24,20 @@ const routes = [
   '404.html',
 ];
 
+test('Hero usa a formação do perfil e créditos aparecem somente quando informados', async ({ page }) => {
+  await page.goto(base);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ciência de Dados para Negócios na UFPB');
+  await expect(page.locator('#hero-title')).toHaveText('Ciência de Dados para Negócios na UFPB');
+  await expect(page.locator('.home-hero-description')).toContainText('graduando em Ciência de Dados para Negócios na Universidade Federal da Paraíba (UFPB)');
+
+  await page.goto(`${base}experiencias/dce-ufpb/`);
+  await expect(page.locator('.career-photo figcaption')).toBeVisible();
+  await expect(page.locator('.career-photo .media-credit')).toHaveCount(0);
+
+  await page.goto(`${base}experiencias/eja-consultoria/`);
+  await expect(page.locator('.career-photo .media-credit')).toHaveText(/Foto de Luiz Monteiro/);
+});
+
 for (const width of [320, 390, 768, 1440]) {
   test(`páginas sem transbordamento e recursos válidos em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
