@@ -231,7 +231,7 @@ export const careerExperiences: readonly CareerExperience[] = [
   {
     slug: 'comissao-integridade-academica',
     title: 'Comissão de Integridade Acadêmica do CCSA',
-    role: 'Representante discente na CIAC/CCSA',
+    role: 'Membro titular discente da CIAC/CCSA',
     summary: 'Discussões sobre plágio e uso de inteligência artificial no Centro de Ciências Sociais Aplicadas da UFPB.',
     competencies: ['Integridade acadêmica', 'Uso responsável de inteligência artificial'],
     sections: [
@@ -239,11 +239,13 @@ export const careerExperiences: readonly CareerExperience[] = [
         id: 'plagio-e-inteligencia-artificial',
         title: 'Plágio e inteligência artificial',
         paragraphs: [
-          'Participei como representante discente da Comissão de Integridade Acadêmica do Centro de Ciências Sociais Aplicadas da UFPB (CIAC/CCSA), com discussões sobre plágio e uso de inteligência artificial em atividades acadêmicas.',
+          'Fui designado membro titular discente da Comissão de Integridade Acadêmica do Centro (CIAC), no Centro de Ciências Sociais Aplicadas da UFPB, pela Portaria nº 32/2026 do CCSA, de 28 de setembro de 2026.',
+          'Participei de discussões sobre a prevenção do plágio acadêmico e o uso de ferramentas de inteligência artificial em atividades acadêmicas.',
         ],
       },
     ],
     sources: [
+      { label: 'Portaria nº 32/2026 do CCSA · Boletim de Serviço nº 43, p. 48', href: 'https://sig-arq.ufpb.br/arquivos/2026037122452b95803693bd41e41b5d7/BS_43-2026.pdf#page=48' },
       { label: 'Política de Integridade Acadêmica e Científica da UFPB', href: 'https://www.ufpb.br/noticias/ufpb-publica-nova-politica-de-integridade-academica-e-cientifica-e-define-regras-para-uso-de-ia-em-trabalhos-academicos/' },
     ],
   },
